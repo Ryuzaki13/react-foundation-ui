@@ -15,7 +15,7 @@ export function ErrorExplosion({ header, description }: ErrorExplosionProps) {
 
 	return (
 		<div className="container marginBlockLg">
-			<div aria-hidden="true" className={"textCenter relative fontBolded statusWarning marginBlockMd"} style={{ fontSize: "6em" }}>
+			<div aria-hidden="true" className={"textCenter relative fontBolder statusWarning marginBlockMd"} style={{ fontSize: "6em" }}>
 				<BoomExplosion />
 				<div
 					style={{

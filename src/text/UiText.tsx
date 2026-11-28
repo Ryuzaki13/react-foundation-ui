@@ -1,4 +1,4 @@
-import { type AriaAttributes, type AriaRole, type CSSProperties, type ReactNode, useMemo } from "react";
+import { type AriaAttributes, type AriaRole, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@ryuzaki13/react-foundation-lib/utils";
 
@@ -41,7 +41,9 @@ const textWraps: Record<TextWrap, string> = {
 	noWrap: "textNoWrap"
 };
 
-interface BaseTextProps {
+interface UiTextProps extends AriaAttributes {
+	children: ReactNode;
+	as?: "code" | "span" | "p" | "div" | "h2" | "h3" | "h4" | "h5" | "h6";
 	size?: TextSize;
 	color?: TextColor;
 	weight?: TextWeight;
@@ -53,44 +55,21 @@ interface BaseTextProps {
 	role?: AriaRole;
 }
 
-interface TextProps extends BaseTextProps, AriaAttributes {
-	children: ReactNode;
-	as?: "code" | "span" | "p" | "div" | "h2" | "h3" | "h4" | "h5" | "h6";
-}
-
-function useTextStyles({ size, color, weight, italic, uppercase, wrap, className }: BaseTextProps) {
-	return useMemo(() => {
-		const classes: string[] = [];
-
-		if (size) {
-			classes.push(textSizes[size]);
-		}
-
-		if (weight) {
-			classes.push(textWeights[weight]);
-		}
-
-		if (wrap) {
-			classes.push(textWraps[wrap]);
-		}
-
-		if (italic) classes.push("fontItalic");
-		if (uppercase) classes.push("textUppercase");
-
-		if (color) {
-			classes.push(textColors[color]);
-		}
-
-		return cn(...classes, className);
-	}, [size, weight, color, italic, uppercase, wrap, className]);
-}
-
-export function Text({ children, as, style, role, size, color, weight, italic, uppercase, wrap, className, ...ariaAttributes }: TextProps) {
-	const classes = useTextStyles({ size, color, weight, italic, uppercase, wrap, className });
+/** Применяет общие классы типографики Foundation к выбранному HTML-элементу. */
+export function UiText({ children, as, size, color, weight, italic, uppercase, wrap, className, ...attributes }: UiTextProps) {
 	const Component = as || "span";
+	const classes = cn(
+		size && textSizes[size],
+		weight && textWeights[weight],
+		wrap && textWraps[wrap],
+		italic && "fontItalic",
+		uppercase && "textUppercase",
+		color && textColors[color],
+		className
+	);
 
 	return (
-		<Component {...ariaAttributes} role={role} className={classes} style={style}>
+		<Component {...attributes} className={classes}>
 			{children}
 		</Component>
 	);

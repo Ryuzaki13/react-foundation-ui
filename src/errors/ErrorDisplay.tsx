@@ -52,7 +52,7 @@ export function ErrorDisplay({ error, componentStack, draftId }: { error: Error;
 
 	return (
 		<FlexContainer column justify="center" as="section" className="w100 h100 paddingMd">
-			<div aria-hidden="true" className="textCenter relative fontBolded statusError" style={{ fontSize: "4em", marginBlock: "2em" }}>
+			<div aria-hidden="true" className="textCenter relative fontBolder statusError" style={{ fontSize: "4em", marginBlock: "2em" }}>
 				<BoomExplosion />
 				<div
 					style={{

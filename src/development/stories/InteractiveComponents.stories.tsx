@@ -39,7 +39,7 @@ import { Switch } from "../../switch";
 import { TabsBox, TabsLayout, type TabsBoxItem } from "../../tabs";
 import { TabsModal } from "../../tabs-modal";
 import { TagInput } from "../../tag-input";
-import { Text } from "../../text";
+import { UiText } from "../../text";
 import { Textarea } from "../../textarea";
 import { Toggle } from "../../toggle";
 import { TreeMultiSelect, TreeMultiSelectOptionsLayout, TreeMultiSelectValue, TreeSelectNode } from "../../tree-select";
@@ -230,19 +230,19 @@ export function InteractiveComponents() {
 
 	return (
 		<div style={gridStyle}>
-			<ComponentCard title="Text">
-				<Text color="primary">Основной</Text>
-				<Text color="secondary">Дополнительный</Text>
-				<Text color="muted">Приглушенный</Text>
-				<Text color="disabled">Отключенный</Text>
-				<Text color="accent">Акцентированный</Text>
-				<Text color="info">Информация</Text>
-				<Text color="success">Успешно</Text>
-				<Text color="warning">Предупреждение</Text>
-				<Text color="error">Ошибка</Text>
-				<Text color="primary">
+			<ComponentCard title="UiText">
+				<UiText color="primary">Основной</UiText>
+				<UiText color="secondary">Дополнительный</UiText>
+				<UiText color="muted">Приглушенный</UiText>
+				<UiText color="disabled">Отключенный</UiText>
+				<UiText color="accent">Акцентированный</UiText>
+				<UiText color="info">Информация</UiText>
+				<UiText color="success">Успешно</UiText>
+				<UiText color="warning">Предупреждение</UiText>
+				<UiText color="error">Ошибка</UiText>
+				<UiText color="primary">
 					Основной с <mark>выделением</mark> слова
-				</Text>
+				</UiText>
 				<code>Основной code</code>
 				<blockquote>Основной blockquote</blockquote>
 			</ComponentCard>
