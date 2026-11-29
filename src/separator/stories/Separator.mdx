@@ -31,6 +31,14 @@ import * as SeparatorStories from "./Separator.stories";
 
 <ArgTypes of={SeparatorStories} />
 
+## Разделение текста внутри строки
+
+Импортируйте `TextSeparator` из `@ryuzaki13/react-foundation-ui/text`. Поставьте `<TextSeparator />` между соседними значениями. Если значение необязательное, выводите его вместе с разделителем.
+
+Компонент выводит `span` с обычным пробелом. CSS рисует вертикальную полосу и оставляет по `1ch` с обеих сторон. При чтении и копировании значения остаются разделены пробелом.
+
+<Canvas of={SeparatorStories.InText} />
+
 ## Все сторисы
 
 <Stories includePrimary={false} />

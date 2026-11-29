@@ -1,5 +1,6 @@
 import { type Meta, type StoryObj } from "@storybook/react-vite";
 
+import { TextSeparator, UiText } from "../../text";
 import { Separator } from "../Separator";
 
 const meta = {
@@ -36,5 +37,19 @@ export const Vertical: Story = {
 			<Separator {...args} />
 			<span>Справа</span>
 		</div>
+	)
+};
+
+export const InText: Story = {
+	name: "Внутри строки",
+	parameters: { controls: { disable: true } },
+	render: () => (
+		<UiText as="p" color="secondary">
+			ИТ-21
+			<TextSeparator />
+			Отделение информатики
+			<TextSeparator />
+			2026/2027
+		</UiText>
 	)
 };
