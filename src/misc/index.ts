@@ -3,6 +3,7 @@ export * from "./AlertWithActions";
 export * from "./AnimatedLogo";
 export * from "./AnimatedLogoSegment";
 export * from "./StateIcon";
+export * from "./Status";
 
 export { CopyTextWrapper } from "./CopyTextWrapper";
 export { IconWrapper } from "./IconWrapper";
