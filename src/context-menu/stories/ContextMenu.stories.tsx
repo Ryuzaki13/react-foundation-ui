@@ -147,7 +147,7 @@ function DropdownMenuBasicCanvas({
 					Копировать
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />
-				<DropdownMenu.Item icon={<Trash2 />} hotKey="Del">
+				<DropdownMenu.Item tone="error" icon={<Trash2 />} hotKey="Del">
 					Удалить
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
@@ -187,8 +187,13 @@ function ContextMenuBasicCanvas({ args, updateArgs }: { args: ContextMenuStoryAr
 				restoreFocus={args.restoreFocus}>
 				<ContextMenu.Item icon={<PencilLine size={14} />}>Переименовать</ContextMenu.Item>
 				<ContextMenu.Item icon={<Copy size={14} />}>Дублировать</ContextMenu.Item>
+				<ContextMenu.Item tone="info" href="./?path=/docs/ui-contextmenu--documentation" target="_blank" rel="noreferrer">
+					Справка по меню
+				</ContextMenu.Item>
 				<ContextMenu.Separator />
-				<ContextMenu.Item icon={<Trash2 size={14} />}>Переместить в корзину</ContextMenu.Item>
+				<ContextMenu.Item tone="error" icon={<Trash2 size={14} />}>
+					Переместить в корзину
+				</ContextMenu.Item>
 			</ContextMenu.Content>
 		</ContextMenu>
 	);

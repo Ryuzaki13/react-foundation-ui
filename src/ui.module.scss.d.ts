@@ -39,6 +39,7 @@ declare const styles: {
   readonly uiMenuOptionIcon: "uiMenuOptionIcon";
   readonly uiPopupOptionIcon: "uiPopupOptionIcon";
   readonly keyboard: "keyboard";
+  readonly uiOptionWithTone: "uiOptionWithTone";
   readonly uiPopupOptionActive: "uiPopupOptionActive";
   readonly uiPopupOptionSeparator: "uiPopupOptionSeparator";
   readonly uiPopupGroupLabel: "uiPopupGroupLabel";

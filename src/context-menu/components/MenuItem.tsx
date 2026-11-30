@@ -1,6 +1,7 @@
 import { type HTMLAttributeAnchorTarget, type MouseEvent, type ReactNode, useCallback } from "react";
 
 import { Option, OptionButton, OptionLink } from "../../option";
+import { type UiTone } from "../../types";
 
 import { useMenuContext } from "./MenuContext";
 
@@ -8,6 +9,7 @@ export interface MenuItemProps {
 	children: string;
 	icon?: ReactNode;
 	hotKey?: string;
+	tone?: UiTone;
 	className?: string;
 	disabled?: boolean;
 	href?: string;
@@ -21,6 +23,7 @@ export function MenuItem({
 	children,
 	icon,
 	hotKey,
+	tone,
 	className,
 	disabled,
 	href,
@@ -51,7 +54,7 @@ export function MenuItem({
 
 	if (href) {
 		return (
-			<Option disabled={disabled} className={className}>
+			<Option tone={tone} disabled={disabled} className={className}>
 				<OptionLink
 					icon={icon}
 					hotkey={hotKey}
@@ -78,7 +81,7 @@ export function MenuItem({
 	}
 
 	return (
-		<Option disabled={disabled} className={className}>
+		<Option tone={tone} disabled={disabled} className={className}>
 			<OptionButton
 				icon={icon}
 				hotkey={hotKey}

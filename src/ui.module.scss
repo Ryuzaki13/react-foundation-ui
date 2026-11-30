@@ -321,6 +321,11 @@
 		color: var(--text-muted);
 	}
 
+	// Только явно заданный тон окрашивает строку. Выбор и недоступность сохраняют приоритет.
+	&:where(.uiOptionWithTone) {
+		color: var(--tone-text);
+	}
+
 	&.selected {
 		color: var(--selection-text);
 		background-color: var(--selection-bg);

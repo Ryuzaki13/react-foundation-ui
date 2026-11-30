@@ -33,7 +33,7 @@ export function Example() {
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content>
 				<DropdownMenu.Item>Редактировать</DropdownMenu.Item>
-				<DropdownMenu.Item>Удалить</DropdownMenu.Item>
+				<DropdownMenu.Item tone="error">Удалить</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu>
 	);
@@ -44,6 +44,7 @@ export function Example() {
 
 - Начните с базового сценария ниже, а затем проверьте в stories те состояния, которые реально используются в вашем экране.
 - `DropdownMenu` открывается с trigger-кнопки через `Enter`, `Space`, `ArrowDown` и `ArrowUp`.
+- `tone` у `DropdownMenu.Item` и `ContextMenu.Item` задаёт цвет подписи и иконки. Например, `tone="error"` выделяет команду удаления. Недоступный пункт сохраняет цвет недоступного текста.
 - Обычный `ContextMenu.Trigger` автоматически становится доступным из tab-порядка; при делегировании через `resolveTrigger` клавиатурно доступными должны быть сами вложенные цели.
 - Оба вида меню связывают popup с trigger через `aria-controls` и `aria-labelledby`. Для делегированных или составных областей задайте `aria-label` у `Content` явно.
 - В открытом меню используйте стрелки, `Home`, `End`, поиск по первой букве, `Escape` и `Tab`.
