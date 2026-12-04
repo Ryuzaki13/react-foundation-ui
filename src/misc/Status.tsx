@@ -4,12 +4,14 @@ import { UiText } from "../text";
 
 type StatusProps = PropsWithChildren &
 	AriaAttributes & {
+		/** Идентификатор параграфа с ролью status. */
+		readonly id?: string;
 		readonly className?: string;
 	};
 
-export function Status({ className, children, ...ariaAttributes }: StatusProps) {
+export function Status({ id, className, children, ...ariaAttributes }: StatusProps) {
 	return (
-		<UiText {...ariaAttributes} as="p" weight="bold" color="secondary" role="status" className={className}>
+		<UiText {...ariaAttributes} id={id} as="p" weight="bold" color="secondary" role="status" className={className}>
 			{children}
 		</UiText>
 	);

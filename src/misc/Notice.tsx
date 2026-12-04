@@ -4,6 +4,8 @@ import { Message } from "./Message";
 
 type NoticeProps = PropsWithChildren<
 	Readonly<{
+		/** Идентификатор самого сообщения внутри его визуального контейнера. */
+		id?: string;
 		isError?: boolean;
 		className?: string;
 		role?: AriaRole;
@@ -11,9 +13,9 @@ type NoticeProps = PropsWithChildren<
 > &
 	AriaAttributes;
 
-export function Notice({ className, isError, role, children, ...ariaAttributes }: NoticeProps) {
+export function Notice({ id, className, isError, role, children, ...ariaAttributes }: NoticeProps) {
 	return (
-		<Message {...ariaAttributes} className={className} color={isError ? "error" : "secondary"} role={role}>
+		<Message {...ariaAttributes} id={id} className={className} color={isError ? "error" : "secondary"} role={role}>
 			{children}
 		</Message>
 	);

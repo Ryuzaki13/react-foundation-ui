@@ -2,7 +2,6 @@ import { type Meta, type StoryObj } from "@storybook/react-vite";
 
 import { Badge } from "../../badge";
 import { Button } from "../../button";
-import { Section } from "../../panel";
 import { StatusIndicator } from "../../status-indicator";
 import { type UiTone } from "../../types";
 
@@ -40,7 +39,7 @@ export const All: Story = {
 	name: "Все компоненты",
 	render: () => (
 		<div className={styles.gallery}>
-			<Section title="Solid" className={styles.section}>
+			<section title="Solid" className={styles.section}>
 				<h4 className={styles.subheading}>badge</h4>
 				<div className={styles.row}>
 					{coloredTones.map(({ tone, label }) => (
@@ -66,8 +65,8 @@ export const All: Story = {
 						</span>
 					))}
 				</div>
-			</Section>
-			<Section title="Outline" className={styles.section}>
+			</section>
+			<section title="Outline" className={styles.section}>
 				<h4 className={styles.subheading}>badge</h4>
 				<div className={styles.row}>
 					{tones.map(({ tone, label }) => (
@@ -87,7 +86,7 @@ export const All: Story = {
 						Недоступно
 					</Button>
 				</div>
-			</Section>
+			</section>
 		</div>
 	)
 };

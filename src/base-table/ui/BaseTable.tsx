@@ -77,6 +77,8 @@ export interface BaseTableRowReordering {
  * @NOTE: не для использования напрямую, это база для `Table` и `TreeTable`
  */
 export interface BaseTableProps<TData extends object> {
+	/** DOM-id нативного table, независимо от обёрток и идентификаторов строк. */
+	id?: string;
 	table: FoundationTableInstance<TData>;
 	columnState: BaseTableColumnState;
 	title?: string;
@@ -201,6 +203,7 @@ function getCurrentLeafColumnOrder<TData extends object>(
  * @NOTE: не для использования напрямую, это база для `Table` и `TreeTable`
  */
 export function BaseTable<TData extends object>({
+	id,
 	table,
 	columnState,
 	title,
@@ -427,6 +430,7 @@ export function BaseTable<TData extends object>({
 				<Scrollable ref={scrollableRef} className="w100 h100">
 					<>
 						<table
+							id={id}
 							className={cn(styles.table, tableClassName)}
 							style={columnsWidth ? { width: columnsWidth, tableLayout: "fixed" } : undefined}>
 							<colgroup>

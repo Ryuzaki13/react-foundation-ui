@@ -16,6 +16,7 @@ import { useGridListContent } from "./model/useGridListContent";
  */
 export function GridListContent<T>(props: GridListContentProps<T>) {
 	const {
+		id,
 		items,
 		render,
 		minItemWidth,
@@ -42,6 +43,7 @@ export function GridListContent<T>(props: GridListContentProps<T>) {
 	} = useGridListContent(props);
 	return (
 		<Scrollable
+			id={id}
 			ref={attachScrollElement}
 			className={cn("flex1 h100", styles.viewport, className)}
 			role="region"

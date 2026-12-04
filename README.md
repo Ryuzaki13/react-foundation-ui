@@ -16,6 +16,45 @@ import type { UiControlProps } from "@ryuzaki13/react-foundation-ui/types";
 
 Стили подключаются отдельно и один раз на уровне host-приложения.
 
+## DOM-идентификаторы компонентов
+
+`id?: string` назначается существующему DOM-элементу компонента. Дополнительная
+обёртка для идентификатора не создаётся. Если `id` не передан, сохраняется
+прежняя разметка и автоматические идентификаторы полей и связей доступности.
+
+| Компоненты                                                                                                                                                                                                                                   | Куда передаётся `id`                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `UiText` / `Text`, `Badge`, `BadgeList`, `Section`, `Toolbar`, `Disclosure`, `DisclosureGroup`, `Detail` / `Detail.Item`, `ImagePlaceholder`, `List`, `GridList`, `ExpandableActionPanel`, `LabeledExpandableActionPanel`, `OneStepScroller` | На существующий корневой элемент соответствующего компонента                                                    |
+| `Message`, `Notice`, `Status`, `Alert`, `AlertWithActions`, `LoadingMessage`, `NoData`                                                                                                                                                       | На параграф самого сообщения, сохраняя его роль и ARIA-атрибуты                                                 |
+| `Modal`, `TabsModal`                                                                                                                                                                                                                         | На элемент с ролью `dialog`; общий portal-root и внутренние связи заголовка и содержимого не меняются           |
+| `ModalToolbar`, `ModalContent`, `ModalFooter`                                                                                                                                                                                                | На корень секции; для прокручиваемого содержимого это внешняя область секции                                    |
+| `TabsBox`, `TabsLayout`                                                                                                                                                                                                                      | На корневой контейнер вкладок, включая загрузку и пустое состояние `TabsBox`                                    |
+| `TabsLayout.Toolbar`, `TabsLayout.Content`, `TabsLayout.Footer`                                                                                                                                                                              | На существующую область секции панели; у `Content` — на область прокрутки                                       |
+| `Table`, `TreeTable`, `BaseTable`, `SimpleTable`                                                                                                                                                                                             | На нативный `table`, независимо от обёрток, колонок и идентификаторов строк                                     |
+| `DropZone`                                                                                                                                                                                                                                   | На нативный `input[type="file"]`; подпись, описание и ошибка связываются с этим полем                           |
+| `RadioGroup`, `RadioGroup.Option`                                                                                                                                                                                                            | На элемент с ролью `radiogroup` или `radio`; внутренние идентификаторы подписей и регистрации опций сохраняются |
+| `List.Content`, `List.VirtualizedContent`, `GridList.Content`                                                                                                                                                                                | На существующую область прокрутки содержимого                                                                   |
+| `GridList.Toolbar`, `GridList.Footer`                                                                                                                                                                                                        | На корневой элемент секции                                                                                      |
+
+У `TabsLayout.Tab` существующий `id` остаётся ключом вкладки, а не DOM-id.
+Для элементов-маркеров без собственного DOM-узла, например `Toolbar.Start`
+и `Toolbar.End`, отдельный `id` не вводится.
+
+`Button.size?: UiSize` задаёт **только ширину** по общей шкале
+`xs | sm | md | lg | xl`, используя те же токены, что и остальные контролы.
+Высота, шрифт, отступы и иконка от `size` не меняются. Без `size` сохраняется
+прежнее оформление и поведение кнопки. `ButtonRemove` поддерживает ту же ширину.
+
+```tsx
+import { Button } from "@ryuzaki13/react-foundation-ui/button";
+import { Status } from "@ryuzaki13/react-foundation-ui/misc";
+
+<Status id="save-status">Изменения сохранены.</Status>;
+<Button id="save-action" size="sm" aria-describedby="save-status">
+	Сохранить
+</Button>;
+```
+
 ## Пустой Lexical-документ
 
 `createEmptyTextEditorLexicalRaw()` из `/text-editor` возвращает независимый

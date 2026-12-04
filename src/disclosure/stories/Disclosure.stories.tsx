@@ -18,6 +18,10 @@ const meta = {
 		layout: "padded"
 	},
 	argTypes: {
+		id: {
+			description: "HTML id внешнего блока. Внутренние связи кнопки и раскрытого содержимого формируются независимо.",
+			control: "text"
+		},
 		label: {
 			description: "Заголовок кнопки раскрытия.",
 			control: "text"

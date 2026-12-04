@@ -57,6 +57,8 @@ type TreeTableRuntimeRow<TData extends object> = TreeTableRowNode<TData>;
  * оставляя управление раскрытием и выбором во внутреннем состоянии.
  */
 export interface TreeTableProps<TData extends object> {
+	/** DOM-id нативного table; идентификаторы узлов дерева остаются независимыми. */
+	id?: string;
 	/**
 	 * Необязательный заголовок над таблицей.
 	 */
@@ -286,6 +288,7 @@ function renderTreeCellContent<TData extends object>(
  * Древовидная таблица на базе TanStack Table для плоских OData-данных.
  */
 export function TreeTable<TData extends object>({
+	id,
 	title,
 	isLoading,
 	isFetching,
@@ -511,6 +514,7 @@ export function TreeTable<TData extends object>({
 
 	return (
 		<BaseTable
+			id={id}
 			table={table}
 			columnState={baseTableColumnState}
 			title={title}

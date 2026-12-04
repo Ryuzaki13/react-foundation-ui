@@ -21,6 +21,8 @@ type ModalChildren =
 	[ToolbarElement, ContentElement, FooterElement] | [ToolbarElement, ContentElement] | [ContentElement, FooterElement] | ContentElement;
 
 export interface ModalProps {
+	/** DOM-id окна с ролью dialog; внутренние связи заголовка и содержимого сохраняются. */
+	id?: string;
 	/** Открыто ли модальное окно */
 	open?: boolean;
 	/** Заголовок */
@@ -35,7 +37,7 @@ export interface ModalProps {
 }
 
 /** Стандартное окно с заголовком и составными секциями содержимого. */
-export function Modal({ open, title, size, height, onClose, children }: ModalProps) {
+export function Modal({ id, open, title, size, height, onClose, children }: ModalProps) {
 	const titleId = useId();
 	const contentId = `${titleId}-content`;
 
@@ -65,7 +67,14 @@ export function Modal({ open, title, size, height, onClose, children }: ModalPro
 	}
 
 	return (
-		<ModalFrame open={open} size={size} height={height} onClose={onClose} aria-labelledby={titleId} aria-describedby={contentId}>
+		<ModalFrame
+			id={id}
+			open={open}
+			size={size}
+			height={height}
+			onClose={onClose}
+			aria-labelledby={titleId}
+			aria-describedby={contentId}>
 			<div className={cn(styles.header, toolbar ? "" : "borderBottom")}>
 				<h3 className={styles.headerText} id={titleId}>
 					{title}

@@ -40,6 +40,8 @@ export interface TabsDescriptor {
  * Общие пропсы поведения для визуальных оболочек tabs-компонентов.
  */
 export interface TabsCommonProps {
+	/** DOM-id корневого контейнера; id вкладок остаются ключами выбора. */
+	id?: string;
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (value: string) => void;
@@ -74,6 +76,8 @@ export interface TabsBoxProps extends TabsCommonProps {
  * Пропсы секций compound-режима `TabsLayout`.
  */
 export interface TabsLayoutSectionProps {
+	/** DOM-id существующей области секции активной панели. */
+	id?: string;
 	children: ReactNode;
 	className?: string;
 }

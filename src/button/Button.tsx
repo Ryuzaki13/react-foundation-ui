@@ -3,16 +3,19 @@ import React, { Children, type Ref } from "react";
 import { cn } from "@ryuzaki13/react-foundation-lib/utils";
 
 import { FloatingPopover } from "../popover";
+import { type UiAppearance, type UiSize, type UiTone } from "../types";
 import uiStyles from "../ui.module.scss";
 import { getUiAppearanceClassName, getUiToneClassName, resolveUiScheme } from "../uiClasses";
 
 import styles from "./Button.module.scss";
 
-import type { UiAppearance, UiTone } from "../types";
-
 export type ButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {
 	tone?: UiTone;
 	appearance?: UiAppearance;
+
+	/** Ширина по общей шкале UI; без значения сохраняется прежняя геометрия кнопки. */
+	size?: UiSize;
+
 	icon?: React.ReactNode;
 	iconEnd?: boolean;
 
@@ -36,6 +39,7 @@ export function Button({
 	title,
 	tone,
 	appearance,
+	size,
 	type = "button",
 	"aria-label": ariaLabel,
 	...props
@@ -62,6 +66,8 @@ export function Button({
 			className={cn(
 				uiStyles.uiElement,
 				uiStyles.uiControl,
+				size && uiStyles.uiSizable,
+				size && uiStyles[size],
 				styles.button,
 				getUiToneClassName(scheme.tone),
 				getUiAppearanceClassName(scheme.appearance),
@@ -75,7 +81,7 @@ export function Button({
 					</span>
 				)}
 
-				{hasChildren && <>{children}</>}
+				{hasChildren && <span className="textOverflow">{children}</span>}
 
 				{icon && iconEnd && (
 					<span aria-hidden="true" className={styles.buttonIcon}>

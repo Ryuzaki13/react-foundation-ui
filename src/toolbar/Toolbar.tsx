@@ -1,4 +1,4 @@
-import React, { Children, PropsWithChildren, ReactNode } from "react";
+import React, { Children, type PropsWithChildren, type ReactNode } from "react";
 
 import { childrenCount } from "@ryuzaki13/react-foundation-lib/utils";
 
@@ -21,11 +21,13 @@ type ToolbarEndElement = React.ReactElement<{ children: ReactNode }, typeof Tool
 type ToolbarChildren = [ToolbarStartElement, ToolbarEndElement] | ToolbarStartElement | ToolbarEndElement;
 
 interface ToolbarProps {
+	/** HTML id внешнего контейнера панели. */
+	id?: string;
 	children: ToolbarChildren;
 	className?: string;
 }
 
-export function Toolbar({ children, className }: ToolbarProps) {
+export function Toolbar({ id, children, className }: ToolbarProps) {
 	let toolbarStart: ReactNode = null;
 	let toolbarEnd: ReactNode = null;
 
@@ -47,7 +49,7 @@ export function Toolbar({ children, className }: ToolbarProps) {
 	}
 
 	return (
-		<Flex.Container wrap align="center" gap="md" className={className}>
+		<Flex.Container id={id} wrap align="center" gap="md" className={className}>
 			{toolbarStart && (
 				<Flex.Item flex0>
 					<Grid.Container

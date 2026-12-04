@@ -25,6 +25,8 @@ interface RadioGroupContextValue {
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
 interface RadioGroupProps<T> {
+	/** DOM-id области с ролью radiogroup; внутренние связи подписи сохраняются. */
+	id?: string;
 	value?: T;
 	onChange?: (value: T) => void;
 	label?: string;
@@ -41,6 +43,7 @@ interface RadioGroupProps<T> {
  * Группа радиокнопок с общим состоянием выбранного значения. Обеспечивает единый API выбора и контекст для дочерних опций.
  */
 export function RadioGroup<T>({
+	id,
 	value,
 	onChange,
 	label,
@@ -100,6 +103,7 @@ export function RadioGroup<T>({
 
 			<RadioGroupContext.Provider value={contextValue}>
 				<div
+					id={id}
 					role="radiogroup"
 					aria-labelledby={labelId}
 					aria-label={labelId ? undefined : ariaLabel}
@@ -115,6 +119,8 @@ export function RadioGroup<T>({
 }
 
 interface OptionProps<T> {
+	/** DOM-id опции; без него внутри группы сохраняется автоматический идентификатор. */
+	id?: string;
 	value: T;
 	label: ReactNode;
 	description?: ReactNode;
@@ -124,7 +130,7 @@ interface OptionProps<T> {
 /**
  * Опция внутри `RadioGroup`, представляющая одно выбираемое значение. Отрисовывает подпись, описание и состояние выбора.
  */
-export function Option<T>({ value, label, description, className }: OptionProps<T>) {
+export function Option<T>({ id, value, label, description, className }: OptionProps<T>) {
 	const context = useContext(RadioGroupContext);
 	const optionId = useId();
 	const registerOption = context?.registerOption;
@@ -139,7 +145,7 @@ export function Option<T>({ value, label, description, className }: OptionProps<
 
 	if (!context) {
 		return (
-			<div className={cn(styles.radioItem, className)}>
+			<div id={id} className={cn(styles.radioItem, className)}>
 				<p className="textNoWrap">{label}</p>
 				{description && <div className="fontSizeSm textMuted">{description}</div>}
 			</div>
@@ -199,7 +205,7 @@ export function Option<T>({ value, label, description, className }: OptionProps<
 
 	return (
 		<button
-			id={`${context.groupId}-option-${optionId}`}
+			id={id ?? `${context.groupId}-option-${optionId}`}
 			type="button"
 			role="radio"
 			aria-checked={isChecked}

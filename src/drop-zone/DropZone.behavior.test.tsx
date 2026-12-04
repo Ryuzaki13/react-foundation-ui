@@ -47,6 +47,30 @@ beforeEach(() => {
 	read.mockReset();
 });
 
+describe("DropZone: идентификатор поля и связи доступности", () => {
+	it.each(["materials-upload", undefined])("связывает подпись и подсказки с полем при id=%s", (id) => {
+		const h = render(
+			<DropZone id={id} label="Материалы" description="Прикрепите документ" error="Проверьте файл" value={[]} onChange={vi.fn()} />
+		);
+		const control = input(h.container);
+		const label = h.container.querySelector<HTMLLabelElement>("label");
+		const interaction = h.getByRole("button", { name: "Материалы" });
+		const description = h.getByText("Прикрепите документ");
+		const error = h.getByRole("alert");
+
+		expect(control.id).not.toBe("");
+		if (id !== undefined) expect(control.id).toBe(id);
+		expect(label?.htmlFor).toBe(control.id);
+		expect(label?.control).toBe(control);
+		expect(h.container.querySelectorAll(`[id="${control.id}"]`).length).toBe(1);
+		expect(interaction.id).toBe("");
+		expect(interaction.getAttribute("aria-labelledby")).toBe(label?.id);
+		expect(description.id).not.toBe("");
+		expect(error.id).not.toBe("");
+		expect(interaction.getAttribute("aria-describedby")?.split(" ")).toEqual([description.id, error.id]);
+	});
+});
+
 describe("DropZone: выбор и чтение файлов", () => {
 	it("по умолчанию заменяет прежний выбор только после чтения всей новой группы", async () => {
 		const pending = deferredRead();

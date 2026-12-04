@@ -4,13 +4,14 @@ import { XIcon } from "lucide-react";
 
 import { UI_APPEARANCE_OUTLINE, UI_APPEARANCE_SOLID, UI_TONE_ERROR } from "../uiSchemeConstants";
 
-import { Button } from "./Button";
+import { Button, type ButtonProps } from "./Button";
 
-type ButtonRemoveProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick"> & {
-	confirmTimeout?: number;
-	onConfirm: () => void;
-	onPreConfirm?: () => void;
-};
+type ButtonRemoveProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick"> &
+	Pick<ButtonProps, "size"> & {
+		confirmTimeout?: number;
+		onConfirm: () => void;
+		onPreConfirm?: () => void;
+	};
 
 /**
  * Специализированная кнопка удаления сущности или вложения. Инкапсулирует подтверждающее поведение перед окончательным вызовом `onRemove`.

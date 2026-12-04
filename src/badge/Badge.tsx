@@ -12,6 +12,8 @@ type BadgeAppearance = UiAppearance;
 
 type BadgeProps = {
 	children: string | number;
+	/** Идентификатор корневой метки, а не вложенной кнопки удаления. */
+	id?: string;
 	size?: BadgeSize;
 	tone?: UiTone;
 	appearance?: BadgeAppearance;
@@ -30,11 +32,12 @@ const sizeClasses: Record<BadgeSize, string> = {
 /**
  * Компактный индикатор для статусов, категорий и коротких служебных меток.
  */
-export function Badge({ children, size = "sm", tone, appearance, className, onRemove }: BadgeProps) {
+export function Badge({ children, id, size = "sm", tone, appearance, className, onRemove }: BadgeProps) {
 	const scheme = resolveUiScheme({ tone, appearance });
 
 	return (
 		<div
+			id={id}
 			className={cn(
 				styles.badge,
 				sizeClasses[size],

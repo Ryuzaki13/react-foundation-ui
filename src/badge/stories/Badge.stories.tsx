@@ -22,6 +22,10 @@ const meta = {
 		layout: "padded"
 	},
 	argTypes: {
+		id: {
+			description: "HTML-идентификатор корневой метки для ссылок и связей доступности.",
+			control: "text"
+		},
 		children: {
 			description: "Текст внутри бейджа.",
 			control: "text"

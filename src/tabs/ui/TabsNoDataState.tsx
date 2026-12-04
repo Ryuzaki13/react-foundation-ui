@@ -1,6 +1,7 @@
 import { NoData } from "../../misc";
 
 interface TabsNoDataStateProps {
+	id?: string;
 	containerClassName: string;
 	panelsClassName: string;
 	panelClassName: string;
@@ -10,9 +11,9 @@ interface TabsNoDataStateProps {
 /**
  * Служебное empty-состояние для `TabsBox`.
  */
-export function TabsNoDataState({ containerClassName, panelsClassName, panelClassName, panelBodyClassName }: TabsNoDataStateProps) {
+export function TabsNoDataState({ id, containerClassName, panelsClassName, panelClassName, panelBodyClassName }: TabsNoDataStateProps) {
 	return (
-		<div className={containerClassName}>
+		<div id={id} className={containerClassName}>
 			<div className={panelsClassName}>
 				<div className={panelClassName}>
 					<div className={panelBodyClassName}>

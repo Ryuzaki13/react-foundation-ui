@@ -26,6 +26,7 @@ type TabsLayoutViewProps = TabsLayoutProps & {
  * Сам компонент управляет только переключением и каркасом панели.
  */
 export function TabsLayoutView({
+	id,
 	children,
 	tabBarAction,
 	value,
@@ -63,7 +64,7 @@ export function TabsLayoutView({
 	const panelsClassName = cn(styles.panels, styles.layoutPanels);
 
 	return (
-		<div className={rootClassName}>
+		<div id={id} className={rootClassName}>
 			<div className={cn(styles.tabsWrapper, Boolean(tabBarAction) && styles.tabsWrapperWithAction)}>
 				{tabBarAction}
 				<TabsTabList items={tabs} state={state} className={styles.tabs} ariaLabel={ariaLabel} ariaLabelledBy={ariaLabelledBy} />
@@ -93,15 +94,20 @@ export function TabsLayoutView({
 							{isMounted ? (
 								<div className={styles.layoutPanel} style={{ gridTemplateRows: templateRows }}>
 									{tab.toolbar ? (
-										<div className={cn(styles.layoutSection, tab.toolbar.className)}>{tab.toolbar.children}</div>
+										<div id={tab.toolbar.id} className={cn(styles.layoutSection, tab.toolbar.className)}>
+											{tab.toolbar.children}
+										</div>
 									) : null}
 									<Scrollable
+										id={tab.content.id}
 										className={cn(styles.layoutSection, styles.layoutContent, tab.content.className)}
 										tabIndex={isSelected ? 0 : -1}>
 										{tab.content.children}
 									</Scrollable>
 									{tab.footer ? (
-										<div className={cn(styles.layoutSection, tab.footer.className)}>{tab.footer.children}</div>
+										<div id={tab.footer.id} className={cn(styles.layoutSection, tab.footer.className)}>
+											{tab.footer.children}
+										</div>
 									) : null}
 								</div>
 							) : null}

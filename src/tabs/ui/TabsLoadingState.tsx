@@ -5,6 +5,7 @@ import { LoadingMessage } from "../../misc";
 import styles from "./Tabs.module.scss";
 
 interface TabsLoadingStateProps {
+	id?: string;
 	containerClassName: string;
 	tabListClassName: string;
 	panelsClassName: string;
@@ -17,6 +18,7 @@ interface TabsLoadingStateProps {
  * Служебное loading-состояние для `TabsBox`.
  */
 export function TabsLoadingState({
+	id,
 	containerClassName,
 	tabListClassName,
 	panelsClassName,
@@ -25,7 +27,7 @@ export function TabsLoadingState({
 	loadingText
 }: TabsLoadingStateProps) {
 	return (
-		<div className={containerClassName}>
+		<div id={id} className={containerClassName}>
 			<div className={tabListClassName} aria-hidden="true">
 				<button type="button" disabled data-disabled="" className={cn(styles.tab, "skeletonLine")}>
 					Загрузка...

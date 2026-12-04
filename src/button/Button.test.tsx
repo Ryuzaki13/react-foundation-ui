@@ -107,7 +107,7 @@ describe("Button", () => {
 		const onClick = vi.fn();
 		render(
 			<div data-testid="button-grid" style={{ display: "grid", gridTemplateColumns: "16rem" }}>
-				<Button ref={buttonRef} title="Описание действия" onClick={onClick} style={{ gridColumn: "1 / -1" }}>
+				<Button ref={buttonRef} size="sm" title="Описание действия" onClick={onClick} style={{ gridColumn: "1 / -1" }}>
 					Действие
 				</Button>
 			</div>

@@ -20,6 +20,47 @@ afterEach(() => {
 });
 
 describe("Tabs", () => {
+	it("сохраняет DOM-id TabsBox при загрузке, пустом списке и показе вкладок", () => {
+		const view = render(<TabsBox id="record-tabs" items={[]} isLoading />);
+		expect(document.querySelectorAll("#record-tabs")).toHaveLength(1);
+
+		view.rerender(<TabsBox id="record-tabs" items={[]} />);
+		expect(document.querySelectorAll("#record-tabs")).toHaveLength(1);
+
+		view.rerender(<TabsBox id="record-tabs" items={items} />);
+		const root = document.getElementById("record-tabs");
+		const tab = view.getByRole("tab", { name: "Первая" });
+		const panelId = tab.getAttribute("aria-controls");
+		const panel = panelId ? document.getElementById(panelId) : null;
+
+		expect(document.querySelectorAll("#record-tabs")).toHaveLength(1);
+		expect(root?.contains(view.getByRole("tablist"))).toBe(true);
+		expect(panel?.getAttribute("aria-labelledby")).toBe(tab.id);
+	});
+
+	it("передаёт DOM-id TabsLayout и его секций на существующие области", () => {
+		const view = render(
+			<TabsLayout id="record-layout">
+				<TabsLayout.Tab id="details" title="Детали">
+					<TabsLayout.Toolbar id="details-toolbar">Команды</TabsLayout.Toolbar>
+					<TabsLayout.Content id="details-content">Содержимое</TabsLayout.Content>
+					<TabsLayout.Footer id="details-footer">Действия</TabsLayout.Footer>
+				</TabsLayout.Tab>
+			</TabsLayout>
+		);
+		const root = document.getElementById("record-layout");
+		const tab = view.getByRole("tab");
+		const panel = view.getByRole("tabpanel");
+
+		expect(root?.contains(panel)).toBe(true);
+		expect(panel.id).toBe(tab.getAttribute("aria-controls"));
+		expect(panel.getAttribute("aria-labelledby")).toBe(tab.id);
+		for (const id of ["details-toolbar", "details-content", "details-footer"]) {
+			expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
+			expect(panel.contains(document.getElementById(id))).toBe(true);
+		}
+	});
+
 	it("связывает каждую вкладку с постоянно присутствующей панелью", () => {
 		const { getByRole } = render(<TabsBox items={items} defaultValue="first" mountStrategy="unmount" />);
 		const tabList = getByRole("tablist", { name: "Вкладки" });

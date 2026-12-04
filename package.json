@@ -227,10 +227,6 @@
 			"types": "./dist/pagination/index.d.ts",
 			"import": "./dist/pagination/index.js"
 		},
-		"./panel": {
-			"types": "./dist/panel/index.d.ts",
-			"import": "./dist/panel/index.js"
-		},
 		"./period-select": {
 			"types": "./dist/period-select/index.d.ts",
 			"import": "./dist/period-select/index.js"

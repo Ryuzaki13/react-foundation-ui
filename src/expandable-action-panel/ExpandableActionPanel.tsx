@@ -1,4 +1,4 @@
-import React, { PropsWithChildren, useCallback, useId, useState } from "react";
+import React, { type PropsWithChildren, useCallback, useId, useState } from "react";
 
 import { cn } from "@ryuzaki13/react-foundation-lib/utils";
 import { ChevronsLeftIcon, ChevronsRightIcon } from "lucide-react";
@@ -9,6 +9,8 @@ import { OneStepScroller } from "../misc";
 import styles from "./ExpandableActionPanel.module.scss";
 
 export interface ExpandableActionPanelProps extends PropsWithChildren {
+	/** HTML id внешнего блока; внутренний id раскрытой панели остаётся самостоятельным. */
+	id?: string;
 	className?: string;
 	contentClassName?: string;
 	toggleClassName?: string;
@@ -29,6 +31,7 @@ export interface ExpandableActionPanelProps extends PropsWithChildren {
  * Не знает о внешнем layout и может использоваться рядом с любым содержимым.
  */
 export function ExpandableActionPanel({
+	id,
 	children,
 	className,
 	contentClassName,
@@ -66,7 +69,11 @@ export function ExpandableActionPanel({
 	const ToggleIcon = open ? ChevronsRightIcon : ChevronsLeftIcon;
 
 	return (
-		<div className={cn(styles.expandableActionPanel, className)} data-ui="expandable-action-panel" data-open={open ? "" : undefined}>
+		<div
+			id={id}
+			className={cn(styles.expandableActionPanel, className)}
+			data-ui="expandable-action-panel"
+			data-open={open ? "" : undefined}>
 			<Button
 				className={toggleClassName}
 				icon={<ToggleIcon />}

@@ -19,6 +19,7 @@ import { TabsTabList } from "./TabsTabList";
  * Сам управляет областью панели и её прокруткой.
  */
 export function TabsBox({
+	id,
 	items,
 	value,
 	defaultValue,
@@ -61,6 +62,7 @@ export function TabsBox({
 	if (isLoading) {
 		return (
 			<TabsLoadingState
+				id={id}
 				containerClassName={rootClassName}
 				tabListClassName={tabListClassName}
 				panelsClassName={panelsClassName}
@@ -74,6 +76,7 @@ export function TabsBox({
 	if (!items.length) {
 		return (
 			<TabsNoDataState
+				id={id}
 				containerClassName={rootClassName}
 				panelsClassName={panelsClassName}
 				panelClassName={panelClassName}
@@ -83,7 +86,7 @@ export function TabsBox({
 	}
 
 	return (
-		<div className={rootClassName}>
+		<div id={id} className={rootClassName}>
 			<div className={styles.tabsWrapper}>
 				<TabsTabList
 					items={items}

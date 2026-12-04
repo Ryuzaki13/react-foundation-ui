@@ -8,6 +8,8 @@ import type { TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
  * @deprecated Используйте `Table` из `shared/ui/composite/table`.
  */
 interface SimpleTableProps<T extends object> {
+	/** DOM-id нативного table. */
+	id?: string;
 	title?: string;
 	/**
 	 * Как правило при первой загрузке.
@@ -40,6 +42,7 @@ const fallbackData: unknown[] = [];
  * - остальной рендер делегирован новому `Table`.
  */
 export function SimpleTable<T extends object>({
+	id,
 	title,
 	isLoading,
 	isFetching,
@@ -69,6 +72,7 @@ export function SimpleTable<T extends object>({
 
 	return (
 		<Table
+			id={id}
 			title={title}
 			isLoading={isLoading}
 			isFetching={isFetching}

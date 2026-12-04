@@ -24,6 +24,8 @@ import styles from "./DropZone.module.scss";
  * Поддерживает перетаскивание и выбор по клику, а результаты передаёт в onChange.
  */
 export interface DropZoneProps {
+	/** Идентификатор нативного input[type="file"], с которым связана подпись поля. */
+	id?: string;
 	value: ReadFileResult[];
 	/** Получает новый список файлов после чтения или удаления. */
 	onChange: (results: ReadFileResult[]) => void;
@@ -71,6 +73,7 @@ export interface DropZoneProps {
  * Если children не указан — отображается иконка загрузки и подсказка.
  */
 export function DropZone({
+	id,
 	value,
 	onChange,
 	onChangeError,
@@ -99,6 +102,7 @@ export function DropZone({
 	/** Состояние: файл перетаскивается над зоной */
 	const [isDragOver, setIsDragOver] = useState(false);
 	const { controlId, labelId, descriptionId, errorId, describedBy } = useInputFieldIds({
+		id,
 		hasLabel: label !== undefined && label !== null,
 		hasDescription: !!description,
 		hasError: !!error

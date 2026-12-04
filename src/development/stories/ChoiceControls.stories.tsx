@@ -3,7 +3,6 @@ import { useId, useState } from "react";
 import { type Meta, type StoryObj } from "@storybook/react-vite";
 
 import { CheckBox } from "../../check-box";
-import { Section } from "../../panel";
 import { RadioButton } from "../../radio-button";
 
 import styles from "./ComponentGallery.module.scss";
@@ -39,7 +38,8 @@ export const All: Story = {
 
 		return (
 			<div className={styles.gallery}>
-				<Section title="check-box" className={styles.section}>
+				<section className={styles.section}>
+					<h2>check-box</h2>
 					<div className={styles.stack}>
 						<CheckBox label="Выбранный флажок" value={checked} onChange={setChecked} />
 						<CheckBox label="Невыбранный флажок" value={unchecked} onChange={setUnchecked} />
@@ -56,8 +56,9 @@ export const All: Story = {
 						<CheckBox label="Недоступный выбранный" value={disabledChecked} onChange={setDisabledChecked} disabled />
 						<CheckBox label="Недоступный невыбранный" value={disabledUnchecked} onChange={setDisabledUnchecked} disabled />
 					</div>
-				</Section>
-				<Section title="radio-button" className={styles.section}>
+				</section>
+				<section className={styles.section}>
+					<h2>radio-button</h2>
 					<div role="radiogroup" aria-label="Доступные варианты" className={styles.stack}>
 						<RadioButton
 							name={radioGroupId}
@@ -96,7 +97,7 @@ export const All: Story = {
 							disabled
 						/>
 					</div>
-				</Section>
+				</section>
 			</div>
 		);
 	}

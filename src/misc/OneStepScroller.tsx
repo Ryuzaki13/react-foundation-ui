@@ -6,6 +6,8 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import styles from "./OneStepScroller.module.scss";
 
 interface OneStepScrollerProps {
+	/** HTML id внешнего контейнера скроллера. */
+	id?: string;
 	children: React.ReactNode;
 	className?: string;
 	/**
@@ -41,6 +43,7 @@ function maxScrollLeft(scroller: HTMLElement) {
  * чтобы шаг скролла соответствовал ширине одного элемента.
  */
 export function OneStepScroller({
+	id,
 	children,
 	className,
 	itemSelector,
@@ -279,7 +282,7 @@ export function OneStepScroller({
 	const hasScroll = canScrollPrev || canScrollNext;
 
 	return (
-		<div className={cn(styles.oneStepScroller, className)} style={{ position: "relative" }}>
+		<div id={id} className={cn(styles.oneStepScroller, className)} style={{ position: "relative" }}>
 			{hasScroll && (
 				<button
 					type="button"

@@ -20,6 +20,10 @@ const meta = {
 		layout: "padded"
 	},
 	argTypes: {
+		id: {
+			description: "HTML id списка ul или dl. У отдельных записей Detail.Item можно задать собственные id.",
+			control: "text"
+		},
 		columnCount: {
 			description: "Количество колонок (1-5).",
 			control: "number"

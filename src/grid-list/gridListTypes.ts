@@ -11,6 +11,8 @@ export type GridListGap = typeof GRID_LIST_NO_GAP | "xs" | "sm" | typeof GRID_LI
 export type GridListGrouping<T> = CollectionGrouping<T>;
 
 type GridListSourceProps<T> = {
+	/** HTML id прокручиваемого viewport, общий для содержимого, загрузки и пустого состояния. */
+	readonly id?: string;
 	readonly items: readonly T[];
 	/** Уникальная устойчивая identity записи, независимая от её текущей позиции. */
 	readonly getKey: (item: T, index: number) => string;

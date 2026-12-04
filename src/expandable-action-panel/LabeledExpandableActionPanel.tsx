@@ -2,7 +2,7 @@ import React from "react";
 
 import { cn } from "@ryuzaki13/react-foundation-lib/utils";
 
-import { ExpandableActionPanel, ExpandableActionPanelProps } from "./ExpandableActionPanel";
+import { ExpandableActionPanel, type ExpandableActionPanelProps } from "./ExpandableActionPanel";
 import styles from "./ExpandableActionPanel.module.scss";
 
 export interface LabeledExpandableActionPanelProps extends Omit<ExpandableActionPanelProps, "className"> {
@@ -18,6 +18,7 @@ export interface LabeledExpandableActionPanelProps extends Omit<ExpandableAction
  * Раскрывающаяся панель действий с левым текстом, который сжимается через `flexEllipsis`.
  */
 export function LabeledExpandableActionPanel({
+	id,
 	label,
 	className,
 	labelClassName,
@@ -35,7 +36,7 @@ export function LabeledExpandableActionPanel({
 	const title = typeof label === "string" ? label : undefined;
 
 	return (
-		<div className={cn(styles.labeledPanel, className)} data-ui="labeled-expandable-action-panel">
+		<div id={id} className={cn(styles.labeledPanel, className)} data-ui="labeled-expandable-action-panel">
 			<div className={cn("flexEllipsis", styles.label, labelClassName)} style={resolvedLabelStyle} title={title}>
 				{label}
 			</div>

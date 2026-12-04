@@ -13,6 +13,8 @@ import { UI_PANEL_TONE_SURFACE } from "../uiSchemeConstants";
 import styles from "./Disclosure.module.scss";
 
 export interface DisclosureProps extends PropsWithChildren {
+	/** HTML id внешнего блока; внутренние связи кнопки и содержимого остаются независимыми. */
+	id?: string;
 	label: ReactNode;
 	defaultOpen?: boolean;
 	tone?: UiPanelTone;
@@ -26,6 +28,7 @@ export interface DisclosureProps extends PropsWithChildren {
  * Раскрывающийся блок с заголовком и скрываемым содержимым. Используется для FAQ, настроек и компактного размещения второстепенной информации.
  */
 export function Disclosure({
+	id,
 	label,
 	defaultOpen,
 	headerActions,
@@ -40,7 +43,7 @@ export function Disclosure({
 	const panelTone = getUiPanelToneClassName(tone);
 
 	return (
-		<div className={cn(uiStyles.uiElement, uiStyles.uiPanel, panelTone, styles.disclosure)}>
+		<div id={id} className={cn(uiStyles.uiElement, uiStyles.uiPanel, panelTone, styles.disclosure)}>
 			<div className={styles.disclosureHeader}>
 				<button
 					id={buttonId}

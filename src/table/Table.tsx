@@ -61,6 +61,8 @@ export interface TableRowReordering<TData extends object> {
  * Компонент предназначен для плоских данных и по API осознанно сближен с TreeTable.
  */
 export interface TableProps<TData extends object> {
+	/** DOM-id нативного table; не связан с getRowId и идентификаторами колонок. */
+	id?: string;
 	/**
 	 * Необязательный заголовок над таблицей.
 	 */
@@ -212,6 +214,7 @@ export interface TableProps<TData extends object> {
  * Плоская таблица на базе TanStack Table как React-альтернатива `sap.m.Table`.
  */
 export function Table<TData extends object>({
+	id,
 	title,
 	isLoading,
 	isFetching,
@@ -389,6 +392,7 @@ export function Table<TData extends object>({
 
 	return (
 		<BaseTable
+			id={id}
 			table={table}
 			columnState={baseTableColumnState}
 			title={title}

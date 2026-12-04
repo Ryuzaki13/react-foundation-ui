@@ -8,9 +8,9 @@ import { type ModalCompositionProps } from "./modalCompositionTypes";
 type ModalContentProps = ModalCompositionProps & { scrollable?: boolean };
 
 /** Основная область; optional Scrollable остаётся внутренним scroll host модалки. */
-export function ModalContent({ children, className, scrollable }: ModalContentProps) {
+export function ModalContent({ id, children, className, scrollable }: ModalContentProps) {
 	return (
-		<div className={cn(styles.content, scrollable ? styles.contentScrollable : undefined, className)}>
+		<div id={id} className={cn(styles.content, scrollable ? styles.contentScrollable : undefined, className)}>
 			{scrollable ? <Scrollable className={styles.scrollable}>{children}</Scrollable> : children}
 		</div>
 	);

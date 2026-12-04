@@ -9,11 +9,17 @@ import {
 } from "@ryuzaki13/react-foundation-lib/table";
 import { QueryClientProvider } from "@tanstack/react-query";
 
+import { Badge } from "../../badge";
 import { Button } from "../../button";
 import { createControlledStoryRender, type StoryArgsUpdater } from "../../development/storybook/createControlledStoryRender";
 import { FlexContainer } from "../../flex";
 import { Sortable } from "../../sortable";
 import { Table, type TableProps } from "../Table";
+
+import { AllFeaturesTableDemo, type AllFeaturesTableArgs } from "./AllFeaturesTableDemo";
+import { BatchSortHeader } from "./BatchSortHeader";
+import { type DealFormattingRow } from "./tableBatchSorting";
+import { TableStoryCanvas } from "./TableStoryCanvas";
 
 import type { EntityColumnProperty, EntityMetadata, ServiceMetadata } from "@ryuzaki13/react-foundation-lib/odata-service";
 import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
@@ -26,20 +32,6 @@ interface DealRow {
 	amount: string;
 	status: string;
 	isLocked?: boolean;
-}
-
-/**
- * Данные для демонстрации formula/pipeline/runtime-сценариев.
- */
-interface DealFormattingRow {
-	id: string;
-	product: string;
-	purchasePrice: number;
-	salePrice: number;
-	healthScore: number;
-	pendingAmount: number;
-	createdAt: string;
-	totalAmount: number;
 }
 
 interface DivisionMergeRow {
@@ -245,18 +237,15 @@ function createFormattingPipeline(): NonNullable<
 	};
 }
 
-/**
- * Колонки для сценария с formula-based ячейкой.
- */
-const formulaColumns: TableColumnDef<DealFormattingRow>[] = [
-	{
-		id: "product",
-		accessorKey: "product",
-		header: "Товар",
-		meta: {
-			width: 16
-		}
-	},
+const productColumn: TableColumnDef<DealFormattingRow> = {
+	id: "product",
+	accessorKey: "product",
+	header: "Товар",
+	meta: { width: 16 }
+};
+
+/** Закупка и продажа служат аргументами формулы наценки. */
+const priceColumns: TableColumnDef<DealFormattingRow>[] = [
 	{
 		id: "purchasePrice",
 		accessorKey: "purchasePrice",
@@ -301,61 +290,35 @@ const formulaColumns: TableColumnDef<DealFormattingRow>[] = [
 	}
 ];
 
-/**
- * Колонки для сценария с pipeline-форматированием состояния.
- */
-const pipelineColumns: TableColumnDef<DealFormattingRow>[] = [
-	{
-		id: "product",
-		accessorKey: "product",
-		header: "Товар",
-		meta: {
-			width: 16
-		}
-	},
-	{
-		id: "healthScore",
-		accessorKey: "healthScore",
-		header: "Индекс риска",
-		meta: {
-			width: 10,
-			align: "right",
-			formatting: {
-				role: "measure",
-				type: "decimal",
-				formattersPipeline: createFormattingPipeline()
-			}
+const riskColumn: TableColumnDef<DealFormattingRow> = {
+	id: "healthScore",
+	accessorKey: "healthScore",
+	header: "Индекс риска",
+	meta: {
+		width: 10,
+		align: "right",
+		formatting: {
+			role: "measure",
+			type: "decimal",
+			formattersPipeline: createFormattingPipeline()
 		}
 	}
-];
+};
 
-/**
- * Колонки для сценария со скрытием нулей.
- */
-const hiddenZeroColumns: TableColumnDef<DealFormattingRow>[] = [
-	{
-		id: "product",
-		accessorKey: "product",
-		header: "Товар",
-		meta: {
-			width: 16
-		}
-	},
-	{
-		id: "pendingAmount",
-		accessorKey: "pendingAmount",
-		header: "Резерв",
-		meta: {
-			width: 9,
-			align: "right",
-			formatting: {
-				role: "measure",
-				type: "decimal",
-				emptyWhenZero: true
-			}
+const reserveColumn: TableColumnDef<DealFormattingRow> = {
+	id: "pendingAmount",
+	accessorKey: "pendingAmount",
+	header: "Резерв",
+	meta: {
+		width: 9,
+		align: "right",
+		formatting: {
+			role: "measure",
+			type: "decimal",
+			emptyWhenZero: true
 		}
 	}
-];
+};
 
 /**
  * Статические OData metadata для примера enrich adapter без сетевых вызовов.
@@ -429,6 +392,51 @@ const adapterManualColumns: TableColumnDef<DealFormattingRow>[] = [
  */
 const adapterColumns = enrichTableColumnsWithODataFormatting(adapterManualColumns, adapterMetadataColumns);
 
+function isReservedBatch(row: DealFormattingRow): boolean {
+	return row.pendingAmount > 0;
+}
+
+// В каждой паре партий совпадает товар. После перестановки состав объединённых ячеек меняется.
+const allFeaturesRows: DealFormattingRow[] = Array.from({ length: 36 }, (_, index) => ({
+	...formattingRows[Math.floor(index / 2) % formattingRows.length],
+	id: `П-${1001 + index}`
+}));
+
+/** Кнопки сортировки получают постоянные типы компонентов даже при смене направления и догрузке. */
+function withBatchSortHeader(column: TableColumnDef<DealFormattingRow>): TableColumnDef<DealFormattingRow> {
+	if ("columns" in column && column.columns) {
+		return { ...column, columns: column.columns.map(withBatchSortHeader) };
+	}
+
+	const label = column.header;
+	if (typeof label !== "string" || !column.id) return column;
+
+	return { ...column, id: column.id, header: ({ column: batchColumn }) => <BatchSortHeader column={batchColumn} label={label} /> };
+}
+
+const allFeaturesColumns = (
+	[
+		{
+			id: "id",
+			accessorKey: "id",
+			header: "Партия",
+			enableHiding: false,
+			meta: { width: 13 },
+			cell: ({ row }) => (
+				<FlexContainer align="center" gap="xs">
+					<Sortable.DragHandle as="button" title={`Переместить партию ${row.original.id}`} />
+					{row.original.id}
+				</FlexContainer>
+			)
+		},
+		{ ...productColumn, meta: { width: 10, mergeDuplicates: true, formatting: { overflowTooltip: true } } },
+		{ id: "prices", header: "Цены, ₽", columns: priceColumns },
+		riskColumn,
+		reserveColumn,
+		...adapterColumns.filter((column) => column.id !== "product")
+	] satisfies TableColumnDef<DealFormattingRow>[]
+).map(withBatchSortHeader);
+
 const HOOK_ODATA_SERVICE = "ZDEMO_DEALS_SRV";
 const HOOK_ODATA_ENTITY = "DealSet";
 
@@ -464,49 +472,6 @@ const withMockedHookODataMetadata: Decorator = (storyRenderer, context) => {
 
 	return <QueryClientProvider client={queryClient}>{storyRenderer()}</QueryClientProvider>;
 };
-
-function getStorySelectedRowIds<TData extends object>(args: TableProps<TData>, rows: readonly TData[]) {
-	const data = args.data ?? [];
-
-	return rows.map((row) => {
-		const index = data.indexOf(row);
-		return args.getRowId?.(row, index) ?? String(index);
-	});
-}
-
-function TableStoryCanvas<TData extends object>({
-	args,
-	updateArgs
-}: {
-	args: TableProps<TData>;
-	updateArgs: StoryArgsUpdater<TableProps<TData>>;
-}) {
-	return (
-		<Table
-			{...args}
-			onColumnVisibilityChange={(state) => {
-				args.onColumnVisibilityChange?.(state);
-				updateArgs({ columnVisibility: state });
-			}}
-			onColumnOrderChange={(state) => {
-				args.onColumnOrderChange?.(state);
-				updateArgs({ columnOrder: state });
-			}}
-			onColumnSizingChange={(state) => {
-				args.onColumnSizingChange?.(state);
-				updateArgs({ columnSizing: state });
-			}}
-			onColumnPinningChange={(state) => {
-				args.onColumnPinningChange?.(state);
-				updateArgs({ columnPinning: state });
-			}}
-			onRowSelectionChange={(rows) => {
-				args.onRowSelectionChange?.(rows);
-				updateArgs({ selectedRowIds: getStorySelectedRowIds(args, rows) });
-			}}
-		/>
-	);
-}
 
 function RowReorderingTableStory({ args }: { args: TableProps<DealRow> }) {
 	const [rows, setRows] = useState([...(args.data ?? [])]);
@@ -651,9 +616,9 @@ const meta = {
 			options: ["px", "em"]
 		},
 		tableWidth: {
-			description: "Общая ширина: auto или сумма определённых размеров колонок.",
+			description: "Ширина по содержимому, по сумме размеров колонок или по контейнеру.",
 			control: "inline-radio",
-			options: ["auto", "columns"]
+			options: ["auto", "columns", "container"]
 		},
 		columnSizing: {
 			description: "Controlled-ширины в columnSizingUnit (px по умолчанию).",
@@ -754,6 +719,51 @@ const renderDivisionMergeTableStory = createControlledStoryRender<TableProps<Div
  */
 export const Basic: DealStory = {
 	render: renderDealTableStory
+};
+
+/** Совместная работа ручного порядка строк, настроек колонок, выбора и догрузки партий. */
+export const AllFeatures: StoryObj<AllFeaturesTableArgs> = {
+	name: "Все возможности",
+	args: {
+		title: "Партии товаров",
+		data: allFeaturesRows,
+		columns: allFeaturesColumns,
+		dataState: "ready",
+		selectionMode: "multi",
+		selectedRowIds: [],
+		getRowId: (row) => row.id,
+		getRowCanSelect: (row) => !isReservedBatch(row),
+		getRowClassName: (row) => (isReservedBatch(row) ? "fontItalic" : undefined),
+		columnPinning: { start: ["id"] },
+		columnSizingUnit: "em",
+		tableWidth: "columns",
+		enableColumnResizing: true,
+		enableColumnReordering: true,
+		renderCellContent: ({ row, cell, defaultContent }) =>
+			cell.column.id === "id" && isReservedBatch(row.original) ? (
+				<FlexContainer align="center" gap="xs">
+					{defaultContent}
+					<Badge size="xs">В резерве</Badge>
+				</FlexContainer>
+			) : (
+				defaultContent
+			)
+	},
+	argTypes: {
+		dataState: {
+			name: "Состояние данных",
+			options: ["ready", "loading", "fetching", "empty"],
+			control: {
+				type: "radio",
+				labels: { ready: "Данные", loading: "Первичная загрузка", fetching: "Фоновое обновление", empty: "Нет данных" }
+			}
+		},
+		isLoading: { table: { disable: true } },
+		isFetching: { table: { disable: true } }
+	},
+	render: createControlledStoryRender<AllFeaturesTableArgs>((args, updateArgs) => (
+		<AllFeaturesTableDemo args={args} updateArgs={updateArgs} />
+	))
 };
 
 /** Перестановка строк с доступной keyboard/pointer ручкой в пользовательской колонке. */
@@ -899,7 +909,7 @@ export const WithFormulaColumn: FormattingStory = {
 	args: {
 		title: "Формула наценки",
 		data: formattingRows,
-		columns: formulaColumns,
+		columns: [productColumn, ...priceColumns],
 		selectionMode: "none",
 		getRowId: (row) => row.id
 	},
@@ -913,7 +923,7 @@ export const WithFormattingPipeline: FormattingStory = {
 	args: {
 		title: "Pipeline форматирования",
 		data: formattingRows,
-		columns: pipelineColumns,
+		columns: [productColumn, riskColumn],
 		selectionMode: "none",
 		getRowId: (row) => row.id
 	},
@@ -927,7 +937,7 @@ export const WithHiddenZero: FormattingStory = {
 	args: {
 		title: "Скрытие нулей",
 		data: formattingRows,
-		columns: hiddenZeroColumns,
+		columns: [productColumn, reserveColumn],
 		selectionMode: "none",
 		getRowId: (row) => row.id
 	},
@@ -1007,7 +1017,7 @@ export const WithUseODataTableColumnsEnrichHook: FormattingStory = {
 };
 
 /** Состояние resize остаётся тем же при смене шрифта; масштабирование выполняет CSS. */
-export const RelativeColumnSizing: Story = {
+export const RelativeColumnSizing: DealStory = {
 	args: {
 		selectionMode: "none",
 		enableColumnResizing: true,

@@ -4,11 +4,13 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Button } from "../button";
+import { TabsModal } from "../tabs-modal";
 
 import { Modal } from "./Modal";
 import { ModalContent } from "./ModalContent";
 import { ModalFooter } from "./ModalFooter";
 import { ModalManagerProvider } from "./ModalManagerProvider";
+import { ModalToolbar } from "./ModalToolbar";
 
 beforeEach(() => {
 	vi.stubGlobal("scrollTo", vi.fn());
@@ -46,6 +48,51 @@ function ControlledModal() {
 }
 
 describe("Modal", () => {
+	it("сохраняет DOM-id окна и секций отдельно от внутренних ARIA-связей", async () => {
+		render(
+			<Modal id="record-window" open title="Карточка" onClose={() => undefined}>
+				<ModalToolbar id="record-toolbar">Команды</ModalToolbar>
+				<ModalContent id="record-content" scrollable>
+					Содержимое
+				</ModalContent>
+				<ModalFooter id="record-footer">Действия</ModalFooter>
+			</Modal>
+		);
+
+		const dialog = await screen.findByRole("dialog", { name: "Карточка" });
+		const titleId = dialog.getAttribute("aria-labelledby");
+		const descriptionId = dialog.getAttribute("aria-describedby");
+
+		expect(document.getElementById("record-window")).toBe(dialog);
+		expect(document.querySelectorAll("#record-window")).toHaveLength(1);
+		expect(titleId && document.getElementById(titleId)?.tagName).toBe("H3");
+		expect(descriptionId && document.getElementById(descriptionId)?.contains(document.getElementById("record-content"))).toBe(true);
+		for (const id of ["record-toolbar", "record-content", "record-footer"]) {
+			expect(dialog.contains(document.getElementById(id))).toBe(true);
+			expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
+		}
+	});
+
+	it("применяет id TabsModal только к dialog, сохраняя связи вкладки с панелью", async () => {
+		render(
+			<TabsModal id="tabbed-window" open title="Записи" onClose={() => undefined}>
+				<TabsModal.Tab id="details" title="Детали">
+					<TabsModal.Content>Содержимое вкладки</TabsModal.Content>
+				</TabsModal.Tab>
+			</TabsModal>
+		);
+
+		const dialog = await screen.findByRole("dialog", { name: "Записи" });
+		const tab = screen.getByRole("tab");
+		const panelId = tab.getAttribute("aria-controls");
+		const panel = panelId ? document.getElementById(panelId) : null;
+
+		expect(document.getElementById("tabbed-window")).toBe(dialog);
+		expect(document.querySelectorAll("#tabbed-window")).toHaveLength(1);
+		expect(panel?.getAttribute("aria-labelledby")).toBe(tab.id);
+		expect(panel?.contains(screen.getByText("Содержимое вкладки"))).toBe(true);
+	});
+
 	it("передаёт keyboard frame общему portal-root и освобождает его после unmount", async () => {
 		vi.stubGlobal("visualViewport", Object.assign(new EventTarget(), { width: 390, height: 320, offsetTop: 90, offsetLeft: 0 }));
 		const view = render(

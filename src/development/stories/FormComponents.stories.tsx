@@ -17,7 +17,6 @@ import { InputSearch } from "../../input-search";
 import { LayoutPicker } from "../../layout-picker";
 import { MultiSelect } from "../../multi-select";
 import { Option, OptionContent } from "../../option";
-import { Section } from "../../panel";
 import { PeriodSelect } from "../../period-select";
 import { PickerField, PickerPopup, PickerTrigger, usePickerFloatingListbox, usePickerTriggerController } from "../../picker";
 import { PresetSelect } from "../../preset-select";
@@ -121,7 +120,9 @@ export const All: Story = {
 
 		return (
 			<div className={styles.gallery}>
-				<Section title="Input" description="Текст, дата и время, файлы и поиск." className={styles.section}>
+				<section className={styles.section}>
+					<h2>Input</h2>
+					<p>Текст, дата и время, файлы и поиск.</p>
 					<InputText required label="input · InputText" value={text} onChange={setText} onClear={() => setText("")} />
 					<SingleDateInput label="date-input · SingleDateInput" value={date} onChange={setDate} />
 					<RangeDateInput label="date-input · RangeDateInput" value={dateRange} onChange={setDateRange} />
@@ -168,9 +169,11 @@ export const All: Story = {
 						value={search}
 						onChange={setSearch}
 					/>
-				</Section>
+				</section>
 
-				<Section title="Picker" description="Общий picker и специализированные способы выбора." className={styles.section}>
+				<section className={styles.section}>
+					<h2>Picker</h2>
+					<p>Общий picker и специализированные способы выбора.</p>
 					{/* Модуль picker предоставляет композицию примитивов, а не отдельный монолитный Picker. */}
 					<PickerField label="picker · PickerField + PickerTrigger + PickerPopup">
 						{({ controlId, labelId, describedBy }) => {
@@ -258,9 +261,11 @@ export const All: Story = {
 						getOptionLabel={(option) => option}
 					/>
 					<SliderInput label="slider-input · SliderInput" min={0} max={100} step={5} value={slider} onChange={setSlider} />
-				</Section>
+				</section>
 
-				<Section title="Select" description="Одиночный выбор, пресеты, состояние и дерево." className={styles.section}>
+				<section className={styles.section}>
+					<h2>Select</h2>
+					<p>Одиночный выбор, пресеты, состояние и дерево.</p>
 					<Select
 						label="select · Select"
 						options={options}
@@ -309,11 +314,13 @@ export const All: Story = {
 						defaultExpandedCodeKeys={["section"]}
 						clearable
 					/>
-				</Section>
+				</section>
 
-				<Section title="Textarea" description="Многострочное редактирование." className={styles.section}>
+				<section className={styles.section}>
+					<h2>Textarea</h2>
+					<p>Многострочное редактирование.</p>
 					<Textarea label="textarea · Textarea" value={textarea} onChange={setTextarea} placeholder="Введите комментарий" />
-				</Section>
+				</section>
 			</div>
 		);
 	}

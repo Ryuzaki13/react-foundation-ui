@@ -7,6 +7,8 @@ import { Text, type TextColor } from "../text";
 
 type MessageProps = PropsWithChildren<
 	Readonly<{
+		/** Идентификатор текста сообщения для ссылок и aria-describedby. */
+		id?: string;
 		className?: string;
 		color?: TextColor;
 		minHeight?: string | number;
@@ -16,10 +18,10 @@ type MessageProps = PropsWithChildren<
 > &
 	AriaAttributes;
 
-export function Message({ className, children, color = "muted", role, minHeight, uppercase = true, ...ariaAttributes }: MessageProps) {
+export function Message({ id, className, children, color = "muted", role, minHeight, uppercase = true, ...ariaAttributes }: MessageProps) {
 	return (
 		<FlexCenter className={cn("paddingMd textCenter", className)} minHeight={minHeight}>
-			<Text {...ariaAttributes} as="p" weight="bold" color={color} uppercase={uppercase} role={role}>
+			<Text {...ariaAttributes} id={id} as="p" weight="bold" color={color} uppercase={uppercase} role={role}>
 				{children}
 			</Text>
 		</FlexCenter>

@@ -3,6 +3,8 @@ import { useId } from "react";
 import { IMAGE_VIEW_DEFAULT_ASPECT_RATIO } from "../model/imageLayoutConstants";
 
 export interface ImagePlaceholderProps {
+	/** HTML id контейнера изображения-заглушки, независимый от внутренней SVG-маски. */
+	id?: string;
 	width?: number | string;
 	height?: number | string;
 	aspectRatio?: string | "unset";
@@ -10,6 +12,7 @@ export interface ImagePlaceholderProps {
 }
 
 export function ImagePlaceholder({
+	id,
 	width = "100%",
 	height = "100%",
 	aspectRatio = IMAGE_VIEW_DEFAULT_ASPECT_RATIO,
@@ -18,7 +21,7 @@ export function ImagePlaceholder({
 	const maskId = useId();
 
 	return (
-		<div style={{ width, height, aspectRatio }} className={className}>
+		<div id={id} style={{ width, height, aspectRatio }} className={className}>
 			<svg
 				width={width}
 				height={height}

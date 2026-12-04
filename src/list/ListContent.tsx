@@ -10,6 +10,8 @@ import { type ListColumns, type ListGrouping } from "./listLayoutTypes";
 import { ListRowContent } from "./ListRowContent";
 
 export interface ListContentProps<T> {
+	/** HTML id прокручиваемого viewport, сохраняемый и при пустом наборе. */
+	readonly id?: string;
 	readonly items: readonly T[];
 	readonly getKey: (item: T, index: number) => string;
 	readonly render: (item: T) => ReactNode;
@@ -22,13 +24,13 @@ export interface ListContentProps<T> {
 }
 
 /** Невиртуальный вариант сохраняет прежний API для небольших наборов. */
-export function ListContent<T>({ items, getKey, render, separated, className, columns, grouping, overscroll }: ListContentProps<T>) {
+export function ListContent<T>({ id, items, getKey, render, separated, className, columns, grouping, overscroll }: ListContentProps<T>) {
 	const { rows, itemCount } = useMemo(
 		() => buildCollectionRows({ items, getKey, columns, grouping }),
 		[items, getKey, columns, grouping]
 	);
 	return (
-		<Scrollable overscroll={overscroll} className={className}>
+		<Scrollable id={id} overscroll={overscroll} className={className}>
 			{/* NOTE: пустой className необходим, чтобы применить normalize для удаления дефолтных стилей списка */}
 			<ul className="">
 				{rows.map((row) => (

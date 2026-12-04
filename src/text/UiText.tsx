@@ -43,6 +43,8 @@ const textWraps: Record<TextWrap, string> = {
 
 interface UiTextProps extends AriaAttributes {
 	children: ReactNode;
+	/** Идентификатор выбранного HTML-элемента для ссылок и связей доступности. */
+	id?: string;
 	as?: "code" | "span" | "p" | "div" | "h2" | "h3" | "h4" | "h5" | "h6";
 	size?: TextSize;
 	color?: TextColor;

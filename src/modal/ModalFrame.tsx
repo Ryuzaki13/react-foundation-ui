@@ -23,6 +23,7 @@ type ModalStyle = CSSProperties & {
 };
 
 type ModalFrameProps = {
+	id?: string;
 	open?: boolean;
 	size?: keyof typeof ModalSize;
 	height?: string;
@@ -36,6 +37,7 @@ type ModalFrameProps = {
 
 /** Общий каркас обычной модалки и модалки с вкладками: геометрия, стек и цикл фокуса. */
 export function ModalFrame({
+	id,
 	open,
 	size = "sm",
 	height,
@@ -122,6 +124,7 @@ export function ModalFrame({
 		<AnimatePresence onExitComplete={handleExitComplete}>
 			{open ? (
 				<motion.div
+					id={id}
 					ref={modalRef}
 					className={cn(styles.modal, styles[size], className)}
 					style={modalStyle}

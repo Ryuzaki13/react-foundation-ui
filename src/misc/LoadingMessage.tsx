@@ -8,6 +8,8 @@ import styles from "./LoadingMessage.module.scss";
 import { Message } from "./Message";
 
 type LoadingMessageProps = Readonly<{
+	/** Идентификатор параграфа сообщения, включая его брендовый знак при наличии. */
+	id?: string;
 	className?: string;
 	/** Готовый брендовый знак, которым host-проект при необходимости дополняет сообщение о загрузке. */
 	logo?: ReactNode;
@@ -16,9 +18,9 @@ type LoadingMessageProps = Readonly<{
 }> &
 	AriaAttributes;
 
-export function LoadingMessage({ className, logo, text, ...ariaAttributes }: LoadingMessageProps) {
+export function LoadingMessage({ id, className, logo, text, ...ariaAttributes }: LoadingMessageProps) {
 	return (
-		<Message className={cn(styles.componentLoader, logo ? undefined : "skeletonLine", className)} {...ariaAttributes}>
+		<Message id={id} className={cn(styles.componentLoader, logo ? undefined : "skeletonLine", className)} {...ariaAttributes}>
 			<GridContainer as="span" justify="center" justifyContent="center">
 				{logo}
 				{text || "Загрузка..."}

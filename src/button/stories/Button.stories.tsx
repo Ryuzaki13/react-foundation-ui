@@ -2,6 +2,8 @@ import { type Meta, type StoryObj } from "@storybook/react-vite";
 import { BellIcon, CheckIcon, DownloadIcon, PlusIcon } from "lucide-react";
 import { useArgs } from "storybook/preview-api";
 
+import { FlexContainer } from "../../flex";
+import { type UiSize } from "../../types";
 import { Button, type ButtonProps } from "../Button";
 
 import { ButtonSchemeGrid } from "./ButtonSchemeGrid";
@@ -35,6 +37,11 @@ const meta = {
 				"Solid задаёт заливку, outline — контур, ghost — цветной контент без рамки. Neutral имеет рамку или использует ghost.",
 			control: "inline-radio",
 			options: ["solid", "outline", "ghost"]
+		},
+		size: {
+			description: "Только ширина кнопки по общей шкале UI. Без значения сохраняется прежняя ширина.",
+			control: "select",
+			options: ["xs", "sm", "md", "lg", "xl"]
 		},
 		icon: {
 			description: "Иконка слева или справа от текста.",
@@ -140,4 +147,33 @@ export const WithIcons: Story = {
 	args: {
 		children: "Действие"
 	}
+};
+
+const widthSizes = ["xs", "sm", "md", "lg", "xl"] as const satisfies readonly UiSize[];
+
+/** Ширины используют те же токены, что и поля ввода; высота и типографика остаются общими. */
+export const Widths: Story = {
+	render: () => (
+		<FlexContainer column gap="sm" className="debug" style={{ width: 200 }}>
+			<Button>Кнопка без установленного size</Button>
+			{widthSizes.map((size) => (
+				<Button key={size} size={size}>
+					Ширина кнопки {size} пикселей
+				</Button>
+			))}
+			<Button size="sm" icon={<PlusIcon />} title="Создать" />
+			<Button size="sm" icon={<PlusIcon />}>
+				Создать
+			</Button>
+			<Button size="sm" icon={<PlusIcon />}>
+				Создать новую подзадачу
+			</Button>
+			<Button size="sm" icon={<PlusIcon />} iconEnd>
+				Создать
+			</Button>
+			<Button size="sm" icon={<PlusIcon />} iconEnd>
+				Создать новую подзадачу
+			</Button>
+		</FlexContainer>
+	)
 };

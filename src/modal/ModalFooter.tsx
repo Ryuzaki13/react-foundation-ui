@@ -7,9 +7,9 @@ import { type ModalCompositionProps } from "./modalCompositionTypes";
 type ModalFooterProps = ModalCompositionProps;
 
 /** Нижние действия не участвуют в прокрутке основного содержимого. */
-export function ModalFooter({ children, className }: ModalFooterProps) {
+export function ModalFooter({ id, children, className }: ModalFooterProps) {
 	return (
-		<div className={cn("bgSecondary borderTop paddingBlockSm paddingInlineMd", className)}>
+		<div id={id} className={cn("bgSecondary borderTop paddingBlockSm paddingInlineMd", className)}>
 			<FlexContainer gap="sm" align="center" justify="end">
 				{children}
 			</FlexContainer>

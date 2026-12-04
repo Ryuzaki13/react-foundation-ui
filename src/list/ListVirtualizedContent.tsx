@@ -22,6 +22,7 @@ import { type ListVirtualizedContentProps } from "./listVirtualizedContentTypes"
 
 /** Отображает DOM-окно полного или постраничного набора, не управляя данными потребителя. */
 export function ListVirtualizedContent<T>({
+	id,
 	items,
 	getKey,
 	render,
@@ -67,6 +68,7 @@ export function ListVirtualizedContent<T>({
 
 	return (
 		<Scrollable
+			id={id}
 			ref={attachScrollElement}
 			className={cn(styles.viewport, className)}
 			role="region"

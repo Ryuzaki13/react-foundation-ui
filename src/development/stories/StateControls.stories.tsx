@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import { type Meta, type StoryObj } from "@storybook/react-vite";
 
-import { Section } from "../../panel";
 import { RadioGroup } from "../../radio-group";
 import { Switch } from "../../switch";
 import { TabsBox } from "../../tabs";
@@ -42,7 +41,7 @@ export const All: Story = {
 
 		return (
 			<div className={styles.gallery}>
-				<Section title="radio-group" className={styles.section}>
+				<section title="radio-group" className={styles.section}>
 					<RadioGroup label="Период уведомлений" orientation="vertical" value={radioValue} onChange={setRadioValue}>
 						<RadioGroup.Option value="daily" label="Ежедневно" description="Сводка за день" />
 						<RadioGroup.Option value="weekly" label="Еженедельно" description="Сводка за неделю" />
@@ -54,8 +53,8 @@ export const All: Story = {
 						<RadioGroup.Option value="weekly" label="Еженедельно" />
 						<RadioGroup.Option value="monthly" label="Ежемесячно" />
 					</RadioGroup>
-				</Section>
-				<Section title="switch" className={styles.section}>
+				</section>
+				<section title="switch" className={styles.section}>
 					<div className={styles.stack}>
 						<Switch label="Включённый переключатель" value={enabledSwitch} onChange={setEnabledSwitch} />
 						<Switch label="Выключенный переключатель" value={switchOff} onChange={setSwitchOff} />
@@ -68,15 +67,15 @@ export const All: Story = {
 						/>
 						<Switch label="Недоступный переключатель" value={unavailableSwitch} onChange={setUnavailableSwitch} disabled />
 					</div>
-				</Section>
-				<Section title="toggle" className={styles.section}>
+				</section>
+				<section title="toggle" className={styles.section}>
 					<div className={styles.stack}>
 						<Toggle label="Включённый режим" value={enabledToggle} onChange={setEnabledToggle} />
 						<Toggle label="Выключенный режим" value={toggleOff} onChange={setToggleOff} labelPosition="after" />
 						<Toggle label="Недоступный режим" value={unavailableToggle} onChange={setUnavailableToggle} disabled />
 					</div>
-				</Section>
-				<Section title="tabs" className={styles.section}>
+				</section>
+				<section title="tabs" className={styles.section}>
 					<div className={styles.stack}>
 						<h4 className={styles.subheading}>Горизонтальные вкладки</h4>
 						<TabsBox
@@ -103,7 +102,7 @@ export const All: Story = {
 							]}
 						/>
 					</div>
-				</Section>
+				</section>
 			</div>
 		);
 	}

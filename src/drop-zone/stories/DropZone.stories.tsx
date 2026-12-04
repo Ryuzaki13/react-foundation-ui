@@ -30,6 +30,10 @@ const meta = {
 		layout: "padded"
 	},
 	argTypes: {
+		id: {
+			description: "HTML-идентификатор нативного поля выбора файлов; без значения создаётся автоматически.",
+			control: "text"
+		},
 		label: {
 			description: "Подпись поля выбора файлов.",
 			control: "text"
