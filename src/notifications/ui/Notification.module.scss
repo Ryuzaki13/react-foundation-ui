@@ -8,7 +8,7 @@
 	display: grid;
 	gap: var(--space-sm);
 	padding: var(--space-lg);
-	width: min(28em, calc(100dvw - var(--space-lg) * 2));
+	width: min(var(--notify-width, 32em), calc(100dvw - var(--space-lg) * 2));
 	pointer-events: none;
 }
 
@@ -73,13 +73,11 @@
 	width: var(--control-height);
 	height: var(--control-height);
 	border-radius: 50%;
-	background-color: var(--notify-accent-surface);
 	color: var(--notify-accent-text);
-	border: var(--border-width) solid currentColor;
 
 	svg {
-		width: 1.125em;
-		height: 1.125em;
+		width: var(--control-height);
+		height: var(--control-height);
 	}
 }
 

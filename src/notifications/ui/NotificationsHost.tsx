@@ -7,10 +7,10 @@ import { FlexContainer } from "../../flex";
 import { UI_APPEARANCE_GHOST, UI_APPEARANCE_OUTLINE } from "../../uiSchemeConstants";
 import { useNotifications, useNotify } from "../model";
 import {
-	NOTIFICATION_TYPE_SUCCESS,
+	NOTIFICATION_TYPE_ERROR,
 	NOTIFICATION_TYPE_INFO,
-	NOTIFICATION_TYPE_WARNING,
-	NOTIFICATION_TYPE_ERROR
+	NOTIFICATION_TYPE_SUCCESS,
+	NOTIFICATION_TYPE_WARNING
 } from "../model/notificationTypeConstants";
 
 import styles from "./Notification.module.scss";
@@ -63,9 +63,9 @@ export function NotificationsHost() {
 						aria-atomic="true"
 						className={cn(styles.card, styles[notification.type])}>
 						<FlexContainer align="start" justify="between" gap="sm" className={styles.header}>
-							<FlexContainer align="start" gap="sm" className={styles.content}>
+							<FlexContainer align="start" gap="md" className={styles.content}>
 								<span className={styles.icon} aria-hidden="true">
-									<Icon />
+									<Icon nonScalingStroke />
 								</span>
 
 								<div className={styles.copy}>
