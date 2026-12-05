@@ -27,6 +27,7 @@ interface MenuContextValue {
 	registerTriggerElement: (node: HTMLElement | null) => void;
 	onTriggerClick: (event: MouseEvent<HTMLElement>) => void;
 	onTriggerContextMenu: (event: MouseEvent<HTMLElement>, triggerElement?: HTMLElement) => void;
+	openContextMenuAtPoint: (point: MenuPoint, triggerElement: HTMLElement) => void;
 	onTriggerKeyDown: (event: KeyboardEvent<HTMLElement>, triggerElement?: HTMLElement) => void;
 	closeMenu: () => void;
 }

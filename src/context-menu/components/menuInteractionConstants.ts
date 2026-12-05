@@ -14,3 +14,5 @@ export const MENU_KEY_ARROW_UP = "ArrowUp";
 export const MENU_KEY_HOME = "Home";
 export const MENU_KEY_END = "End";
 export const MENU_KEY_SPACE = " ";
+export const MENU_KEY_CONTEXT_MENU = "ContextMenu";
+export const MENU_KEY_F10 = "F10";

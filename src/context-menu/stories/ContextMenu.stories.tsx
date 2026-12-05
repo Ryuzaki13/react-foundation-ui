@@ -9,6 +9,8 @@ import { DropdownMenu, type DropdownMenuProps } from "../components/DropdownMenu
 import { type MenuContentProps } from "../components/MenuContent";
 import { type RadialMenuContentProps } from "../components/RadialMenuContent";
 
+import { ContextMenuPointerWorkspace, type ContextMenuPointerWorkspaceProps } from "./ContextMenuPointerWorkspace";
+
 const placements = [
 	"top",
 	"top-start",
@@ -264,6 +266,31 @@ export const ContextMenuBasic: ContextStory = {
 	render: createControlledStoryRender<ContextMenuStoryArgs>((args, updateArgs) => (
 		<ContextMenuBasicCanvas args={args} updateArgs={updateArgs} />
 	))
+};
+
+export const ContextMenuPointerRelease: StoryObj<ContextMenuPointerWorkspaceProps> = {
+	name: "ContextMenu / Правый клик и перетаскивание",
+	args: {
+		pointerOpenTiming: "release",
+		contextMenuEventPhase: "capture",
+		onOpenChange: fn<(open: boolean) => void>()
+	},
+	argTypes: {
+		pointerOpenTiming: {
+			description: "native открывает по событию браузера; release ждёт короткого правого клика без перетаскивания.",
+			control: "radio",
+			options: ["native", "release"]
+		},
+		contextMenuEventPhase: {
+			description: "Фаза contextmenu: capture позволяет обработать событие до собственного обработчика поверхности.",
+			control: "radio",
+			options: ["bubble", "capture"]
+		}
+	},
+	parameters: {
+		controls: { include: ["pointerOpenTiming", "contextMenuEventPhase"] }
+	},
+	render: (args) => <ContextMenuPointerWorkspace {...args} />
 };
 
 export const ContextMenuRadial: RadialContextStory = {

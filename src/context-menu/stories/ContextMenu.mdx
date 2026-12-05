@@ -63,6 +63,21 @@ export function Example() {
 
 <Canvas of={ContextMenuStories.ContextMenuBasic} />
 
+### Правый клик и перетаскивание
+
+`pointerOpenTiming="release"` откладывает запрос `contextmenu` до отпускания
+правой кнопки без перетаскивания. Меню не появляется во время жеста и не
+перехватывает фокус. Клавиатурное открытие сохраняется.
+
+В этой рабочей области SVG перемещает точку и сам подавляет стандартное меню.
+`contextMenuEventPhase="capture"` позволяет обработать запрос до обработчика
+поверхности. Переключите `native` и `release`, чтобы сравнить момент открытия,
+а `bubble` и `capture` — чтобы проверить отмену запроса поверхностью.
+
+<Canvas of={ContextMenuStories.ContextMenuPointerRelease} />
+
+<Controls of={ContextMenuStories.ContextMenuPointerRelease} />
+
 ### Контролируемое открытие dropdown-menu
 
 Контролируемое открытие dropdown-menu.

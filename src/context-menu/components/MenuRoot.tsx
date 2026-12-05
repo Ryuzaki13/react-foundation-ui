@@ -16,6 +16,8 @@ import {
 	MENU_INITIAL_FOCUS_LAST,
 	MENU_KEY_ARROW_DOWN,
 	MENU_KEY_ARROW_UP,
+	MENU_KEY_CONTEXT_MENU,
+	MENU_KEY_F10,
 	MENU_OPEN_SOURCE_KEYBOARD,
 	MENU_TRIGGER_CLICK,
 	MENU_TRIGGER_CONTEXT_MENU
@@ -160,16 +162,22 @@ export function MenuRoot({
 		[mode, open, menuState.anchor, closeMenuHandler, openAtElement]
 	);
 
-	const onTriggerContextMenu = useCallback(
-		(event: MouseEvent<HTMLElement>, triggerElement = event.currentTarget) => {
+	const openContextMenuAtPoint = useCallback(
+		(point: { x: number; y: number }, triggerElement: HTMLElement) => {
 			if (mode !== MENU_TRIGGER_CONTEXT_MENU) return;
-			event.preventDefault();
 
-			const point = getMenuPointFromEvent(event);
 			triggerElementRef.current = triggerElement;
 			openAtPoint(point, MENU_TRIGGER_CONTEXT_MENU, triggerElement);
 		},
 		[mode, openAtPoint]
+	);
+	const onTriggerContextMenu = useCallback(
+		(event: MouseEvent<HTMLElement>, triggerElement = event.currentTarget) => {
+			if (mode !== MENU_TRIGGER_CONTEXT_MENU) return;
+			event.preventDefault();
+			openContextMenuAtPoint(getMenuPointFromEvent(event), triggerElement);
+		},
+		[mode, openContextMenuAtPoint]
 	);
 
 	const onTriggerKeyDown = useCallback(
@@ -185,7 +193,7 @@ export function MenuRoot({
 				return;
 			}
 
-			const isContextMenuKeyboardOpen = event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+			const isContextMenuKeyboardOpen = event.key === MENU_KEY_CONTEXT_MENU || (event.shiftKey && event.key === MENU_KEY_F10);
 			if (!isContextMenuKeyboardOpen) return;
 
 			event.preventDefault();
@@ -230,6 +238,7 @@ export function MenuRoot({
 			registerTriggerElement,
 			onTriggerClick,
 			onTriggerContextMenu,
+			openContextMenuAtPoint,
 			onTriggerKeyDown,
 			closeMenu: closeMenuHandler
 		}),
@@ -247,6 +256,7 @@ export function MenuRoot({
 			registerTriggerElement,
 			onTriggerClick,
 			onTriggerContextMenu,
+			openContextMenuAtPoint,
 			onTriggerKeyDown,
 			closeMenuHandler
 		]
