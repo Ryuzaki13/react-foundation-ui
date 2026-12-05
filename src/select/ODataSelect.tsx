@@ -25,6 +25,7 @@ export function ODataSelect({
 	model: initialModel,
 	size,
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	required,
@@ -45,7 +46,15 @@ export function ODataSelect({
 	});
 
 	if (odataModel.isLoading) {
-		return <InputUILoading size={size} label={label} description={description} required={required} />;
+		return (
+			<InputUILoading
+				size={size}
+				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
+				description={description}
+				required={required}
+			/>
+		);
 	}
 
 	const hideCode = segment.hideCode ?? odata.hideCode;
@@ -55,6 +64,7 @@ export function ODataSelect({
 		<Select
 			size={size}
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			required={required}
 			error={error}

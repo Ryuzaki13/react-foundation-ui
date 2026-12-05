@@ -10,7 +10,17 @@ import type { ODataDependentSegmentControlProps } from "../../odata-dependent";
 export type ODataDependentSegmentMultiSelectProps = ODataDependentSegmentControlProps;
 
 export function ODataDependentSegmentMultiSelect(props: ODataDependentSegmentMultiSelectProps) {
-	const { item, disabled, label, description, required, fieldError, size, width = DEFAULT_ODATA_DEPENDENT_SELECT_WIDTH_EM } = props;
+	const {
+		item,
+		disabled,
+		label,
+		labelVisuallyHidden,
+		description,
+		required,
+		fieldError,
+		size,
+		width = DEFAULT_ODATA_DEPENDENT_SELECT_WIDTH_EM
+	} = props;
 	const selection = useODataDependentSelection(props);
 	const { updateSegment } = selection;
 	const widthStyle = `calc(${width}em + var(--width-add))`;
@@ -33,6 +43,7 @@ export function ODataDependentSegmentMultiSelect(props: ODataDependentSegmentMul
 				onChange={handleSelectionChange}
 				disabled={disabled || selection.isSegmentDisabled(item.id)}
 				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
 				description={description}
 				required={required}
 				fieldError={fieldError}

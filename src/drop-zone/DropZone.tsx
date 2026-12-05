@@ -14,6 +14,7 @@ import { InputUI, useInputFieldIds } from "../input";
 import { READ_FILE_MODE_ARRAY_BUFFER, READ_FILE_MODE_DATA_URL } from "../input-file/readFileModeConstants";
 import { InputFilesList } from "../input-files";
 import { useInputFilesReading } from "../input-files/model/useInputFilesReading";
+import { type UiBaseProps } from "../types";
 
 import styles from "./DropZone.module.scss";
 
@@ -23,7 +24,7 @@ import styles from "./DropZone.module.scss";
  * Компонент представляет собой визуальную зону для выбора файлов.
  * Поддерживает перетаскивание и выбор по клику, а результаты передаёт в onChange.
  */
-export interface DropZoneProps {
+export interface DropZoneProps extends Pick<UiBaseProps<never>, "labelVisuallyHidden"> {
 	/** Идентификатор нативного input[type="file"], с которым связана подпись поля. */
 	id?: string;
 	value: ReadFileResult[];
@@ -81,6 +82,7 @@ export function DropZone({
 	error,
 	onClearError,
 	label,
+	labelVisuallyHidden,
 	description,
 	append = false,
 	accept,
@@ -229,6 +231,7 @@ export function DropZone({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			error={error}

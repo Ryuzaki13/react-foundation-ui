@@ -32,6 +32,7 @@ type SwitchProps = (TriStateSwitchProps | BiStateSwitchProps) &
 export function Switch(props: SwitchProps) {
 	const {
 		label,
+		labelVisuallyHidden,
 		description,
 		disabled,
 		checkedIcon = <CheckCircle2Icon />,
@@ -84,7 +85,7 @@ export function Switch(props: SwitchProps) {
 	return (
 		<div className={cn(uiStyles.uiElement, disabled && uiStyles.disabled)} aria-disabled={disabled || undefined}>
 			{label && (
-				<div id={labelId} className={uiStyles.uiLabel}>
+				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
 					{label}:
 				</div>
 			)}

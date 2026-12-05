@@ -86,6 +86,7 @@ type TreePickerBaseProps = Omit<UiBaseProps<never>, "value" | "onChange"> & {
 
 export function TreePickerBase({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder,
@@ -402,7 +403,14 @@ export function TreePickerBase({
 	};
 
 	return (
-		<PickerField label={label} description={description} disabled={disabled} size={size} error={fieldError} required={required}>
+		<PickerField
+			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
+			description={description}
+			disabled={disabled}
+			size={size}
+			error={fieldError}
+			required={required}>
 			{({ controlId, labelId, describedBy }) => {
 				const listId = `${controlId}-${optionsLayout === TREE_OPTIONS_LAYOUT_COLUMNS ? "dialog" : isTreeMultiGrid ? "treegrid" : "tree"}`;
 				const popupAriaLabel = typeof label === "string" ? label : placeholder;

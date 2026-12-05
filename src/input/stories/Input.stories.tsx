@@ -67,6 +67,10 @@ const meta = {
 			description: "Заголовок поля.",
 			control: "text"
 		},
+		labelVisuallyHidden: {
+			description: "Визуально скрывает всю подпись без занимаемого места, сохраняя доступное имя поля.",
+			control: "boolean"
+		},
 		description: {
 			description: "Описание под заголовком.",
 			control: "text"
@@ -141,6 +145,16 @@ export const TextControlled: TextStory = {
 		value: "",
 		size: "md",
 		onClear: () => {}
+	}
+};
+
+export const HiddenLabel: TextStory = {
+	render: renderInputTextStory,
+	args: {
+		label: "Название",
+		labelVisuallyHidden: true,
+		placeholder: "Введите название",
+		value: "Пример значения"
 	}
 };
 

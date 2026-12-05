@@ -79,6 +79,7 @@ function renderStateValue(state: State, meta: StateMeta | undefined) {
  */
 export function StateSelect({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder,
@@ -124,6 +125,7 @@ export function StateSelect({
 	return (
 		<Select
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			placeholder={placeholder}

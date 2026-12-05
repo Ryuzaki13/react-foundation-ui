@@ -97,6 +97,7 @@ export function Listbox<T>(props: ListboxProps<T>): JSX.Element {
 		defaultValue,
 		multiple,
 		label,
+		labelVisuallyHidden,
 		description,
 		disabled,
 		size,
@@ -192,7 +193,13 @@ export function Listbox<T>(props: ListboxProps<T>): JSX.Element {
 	}, [focusOnMount]);
 
 	return (
-		<PickerField id={externalId} label={label} description={description} disabled={disabled} size={size}>
+		<PickerField
+			id={externalId}
+			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
+			description={description}
+			disabled={disabled}
+			size={size}>
 			{({ controlId: listId, labelId, describedBy }) => (
 				<PickerOptions
 					rootRef={listRef}

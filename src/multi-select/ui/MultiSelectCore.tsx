@@ -45,6 +45,7 @@ export function MultiSelectCore<TOption>({
 	getOptionGroup,
 	getOptionSearchText,
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	showOptionCount,
@@ -307,6 +308,7 @@ export function MultiSelectCore<TOption>({
 	return (
 		<PickerField
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			size={size}

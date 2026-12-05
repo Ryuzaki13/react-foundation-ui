@@ -55,6 +55,7 @@ const DEFAULT_PLACEHOLDER = "Выберите раскладку";
 export function LayoutPicker({
 	id,
 	label,
+	labelVisuallyHidden,
 	description,
 	value,
 	onChange,
@@ -119,7 +120,14 @@ export function LayoutPicker({
 	};
 
 	return (
-		<PickerField id={id} label={label} description={description} disabled={disabled} size={size} className={className}>
+		<PickerField
+			id={id}
+			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
+			description={description}
+			disabled={disabled}
+			size={size}
+			className={className}>
 			{({ controlId, labelId, describedBy }) => {
 				const listId = `${controlId}-listbox`;
 				const commonTriggerAria = {

@@ -51,6 +51,7 @@ export function SerializableMultiSelect<
 	TOptionLabel extends keyof TOption
 >({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder,
@@ -75,6 +76,7 @@ export function SerializableMultiSelect<
 	return (
 		<DeprecatedMultiSelect
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			required={required}
 			fieldError={fieldError}

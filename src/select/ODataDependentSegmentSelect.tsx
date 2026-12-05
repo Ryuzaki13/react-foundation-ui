@@ -22,6 +22,7 @@ export function ODataDependentSegmentSelect(props: ODataDependentSegmentSelectPr
 		item,
 		disabled,
 		label,
+		labelVisuallyHidden,
 		description,
 		required,
 		fieldError,
@@ -51,6 +52,7 @@ export function ODataDependentSegmentSelect(props: ODataDependentSegmentSelectPr
 				onChange={handleSelectionChange}
 				disabled={disabled || selection.isSegmentDisabled(item.id)}
 				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
 				description={description}
 				required={required}
 				error={fieldError}

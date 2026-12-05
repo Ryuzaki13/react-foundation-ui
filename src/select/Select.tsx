@@ -83,6 +83,7 @@ export type SelectProps<TOption extends InputType, TClearable extends boolean | 
 export function Select<TOption extends InputType, TClearable extends boolean | undefined = false>(props: SelectProps<TOption, TClearable>) {
 	const {
 		label,
+		labelVisuallyHidden,
 		description,
 		disabled,
 		placeholder,
@@ -267,6 +268,7 @@ export function Select<TOption extends InputType, TClearable extends boolean | u
 	return (
 		<PickerField
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			size={size}

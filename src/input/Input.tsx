@@ -8,6 +8,7 @@ import { UiBaseProps, UiSize } from "../types";
 import uiStyles from "../ui.module.scss";
 
 import styles from "./Input.module.scss";
+import { InputLabel } from "./InputLabel";
 import { useInputFieldIds } from "./lib/useInputFieldIds";
 
 export interface InputUIProps extends Omit<UiBaseProps<never>, "value" | "onChange"> {
@@ -39,27 +40,22 @@ export interface InputClearButtonProps {
 	ariaLabel?: string;
 }
 
-function InputLabel({ label, controlId, labelId }: { label: React.ReactNode; controlId?: string; labelId?: string }) {
-	return (
-		<label id={labelId} htmlFor={controlId} className={uiStyles.uiLabel}>
-			{label}
-		</label>
-	);
-}
-
 export function InputLoadingFrame() {
 	return <div className={cn(uiStyles.uiInputControlFake, "skeletonLine")} />;
 }
 
 export function InputUIFrame({
 	label,
+	labelVisuallyHidden,
 	description,
 	size,
 	disabled,
 	isLoading,
 	required,
 	className
-}: Pick<InputUIProps, "label" | "description" | "size" | "disabled" | "required" | "className"> & { isLoading?: boolean }) {
+}: Pick<InputUIProps, "label" | "labelVisuallyHidden" | "description" | "size" | "disabled" | "required" | "className"> & {
+	isLoading?: boolean;
+}) {
 	const { controlId, labelId, descriptionId } = useInputFieldIds({
 		hasLabel: label !== undefined && label !== null,
 		hasDescription: !!description
@@ -76,7 +72,7 @@ export function InputUIFrame({
 				className
 			)}
 			aria-disabled={disabled || undefined}>
-			{label && <InputLabel label={label} controlId={controlId} labelId={labelId} />}
+			{label && <InputLabel label={label} labelVisuallyHidden={labelVisuallyHidden} controlId={controlId} labelId={labelId} />}
 			{description && (
 				<p id={descriptionId} className={uiStyles.uiDescription}>
 					{description}
@@ -87,7 +83,9 @@ export function InputUIFrame({
 	);
 }
 
-export function InputUILoading(props: Pick<InputUIProps, "label" | "description" | "size" | "disabled" | "required" | "className">) {
+export function InputUILoading(
+	props: Pick<InputUIProps, "label" | "labelVisuallyHidden" | "description" | "size" | "disabled" | "required" | "className">
+) {
 	return <InputUIFrame {...props} isLoading />;
 }
 
@@ -96,6 +94,7 @@ export function InputUILoading(props: Pick<InputUIProps, "label" | "description"
  */
 export function InputUI({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	className,
@@ -120,7 +119,7 @@ export function InputUI({
 				className
 			)}
 			aria-disabled={disabled || undefined}>
-			{label && <InputLabel label={label} controlId={controlId} labelId={labelId} />}
+			{label && <InputLabel label={label} labelVisuallyHidden={labelVisuallyHidden} controlId={controlId} labelId={labelId} />}
 			{description && (
 				<p id={descriptionId} className={uiStyles.uiDescription}>
 					{description}
@@ -234,6 +233,7 @@ export interface InputTextProps extends BaseInputProps<string> {
  */
 export function InputText({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	className,
@@ -279,6 +279,7 @@ export function InputText({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			required={props.required}
@@ -325,6 +326,7 @@ export function InputText({
  */
 export function InputNumber({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	className,
@@ -394,6 +396,7 @@ export function InputNumber({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			required={props.required}

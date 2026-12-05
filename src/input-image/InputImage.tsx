@@ -60,6 +60,7 @@ export function InputImage({
 	maxBytes,
 	readMode,
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder = "Выберите изображение",
 	disabled,
@@ -133,6 +134,7 @@ export function InputImage({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

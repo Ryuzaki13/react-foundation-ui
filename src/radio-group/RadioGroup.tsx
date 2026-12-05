@@ -2,6 +2,7 @@ import React, { createContext, KeyboardEvent, ReactNode, useCallback, useContext
 
 import { cn, getRovingFocusTargetIndex, handleKeyboardActivation } from "@ryuzaki13/react-foundation-lib/utils";
 
+import { type UiBaseProps } from "../types";
 import uiStyles from "../ui.module.scss";
 
 import styles from "./RadioGroup.module.scss";
@@ -24,7 +25,7 @@ interface RadioGroupContextValue {
 
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
-interface RadioGroupProps<T> {
+interface RadioGroupProps<T> extends Pick<UiBaseProps<never>, "labelVisuallyHidden"> {
 	/** DOM-id области с ролью radiogroup; внутренние связи подписи сохраняются. */
 	id?: string;
 	value?: T;
@@ -47,6 +48,7 @@ export function RadioGroup<T>({
 	value,
 	onChange,
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	className,
@@ -91,7 +93,7 @@ export function RadioGroup<T>({
 	return (
 		<div className={cn(uiStyles.uiElement, disabled && uiStyles.disabled, className)}>
 			{label && (
-				<div id={labelId} className={uiStyles.uiLabel}>
+				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
 					{label}
 				</div>
 			)}

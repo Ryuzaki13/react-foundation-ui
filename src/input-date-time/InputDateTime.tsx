@@ -25,6 +25,7 @@ function InputDateTimeBase({
 	value,
 	onChange,
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	size,
@@ -54,6 +55,7 @@ function InputDateTimeBase({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

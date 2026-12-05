@@ -79,6 +79,7 @@ export function TagInput({
 	value,
 	onChange,
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	size,
@@ -241,6 +242,7 @@ export function TagInput({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

@@ -24,6 +24,7 @@ interface CheckBoxProps
  */
 export function CheckBox({
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	disabled,
@@ -70,7 +71,9 @@ export function CheckBox({
 					</div>
 				</div>
 				{text && (
-					<label htmlFor={id} className={cn(uiStyles.uiLabelBase, noWrap && "textNoWrap")}>
+					<label
+						htmlFor={id}
+						className={cn(uiStyles.uiLabelBase, noWrap && "textNoWrap", labelVisuallyHidden && "visuallyHidden")}>
 						{text}
 					</label>
 				)}

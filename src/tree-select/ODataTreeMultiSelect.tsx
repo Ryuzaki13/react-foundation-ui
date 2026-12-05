@@ -49,6 +49,7 @@ export interface ODataTreeMultiSelectProps
 
 export function ODataTreeMultiSelect({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	required,
@@ -84,6 +85,7 @@ export function ODataTreeMultiSelect({
 	return (
 		<TreeMultiSelect
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			required={required}
 			fieldError={fieldError}

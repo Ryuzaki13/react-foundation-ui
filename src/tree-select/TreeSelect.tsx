@@ -40,6 +40,7 @@ function formatTreeNodeSummary(node: TreeSelectNode | undefined) {
 
 export function TreeSelect({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder = "Выберите значение",
@@ -64,6 +65,7 @@ export function TreeSelect({
 	return (
 		<TreePickerBase
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			placeholder={placeholder}

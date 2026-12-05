@@ -24,6 +24,7 @@ export interface ToggleProps
  */
 export function Toggle({
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	disabled,
@@ -45,7 +46,7 @@ export function Toggle({
 	const fallbackAriaLabel = !text && !props["aria-label"] ? `${uncheckedText} / ${checkedText}` : undefined;
 
 	const labelElement = text ? (
-		<label htmlFor={id} className={uiStyles.uiLabel}>
+		<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
 			{text}
 		</label>
 	) : null;

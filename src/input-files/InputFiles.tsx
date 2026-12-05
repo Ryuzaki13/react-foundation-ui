@@ -34,6 +34,7 @@ export function InputFiles(props: InputFilesProps) {
 		allowedMime,
 		maxFiles,
 		label,
+		labelVisuallyHidden,
 		description,
 		placeholder = "Выберите файлы",
 		disabled,
@@ -95,6 +96,7 @@ export function InputFiles(props: InputFilesProps) {
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

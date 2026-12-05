@@ -21,6 +21,8 @@ export type ChangeHandler<T> = (value: T) => void;
 
 export type UiBaseProps<C, V = C> = {
 	label?: ReactNode;
+	/** Скрывает саму подпись из визуальной раскладки, сохраняя доступное имя поля. */
+	labelVisuallyHidden?: boolean;
 	description?: string;
 	placeholder?: string;
 	disabled?: boolean;

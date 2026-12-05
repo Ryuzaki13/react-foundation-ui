@@ -88,7 +88,8 @@ export interface SliderProps extends Omit<UiBaseProps<number, number | undefined
 export interface SliderRangeProps
 	extends Omit<UiBaseProps<SliderRangeValue, SliderRangeValue | undefined>, "placeholder">, SliderCommonProps<SliderRangeMark> {}
 
-interface SliderBaseCommonProps<TMark extends SliderMark> extends SliderCommonProps<TMark> {
+interface SliderBaseCommonProps<TMark extends SliderMark>
+	extends SliderCommonProps<TMark>, Pick<UiBaseProps<never>, "labelVisuallyHidden"> {
 	/**
 	 * Подпись поля в общей `InputUI`-обёртке.
 	 */
@@ -189,6 +190,7 @@ export function SliderBase(props: SliderBaseProps) {
 		error,
 		onClearError,
 		label,
+		labelVisuallyHidden,
 		description,
 		disabled,
 		size
@@ -417,6 +419,7 @@ export function SliderBase(props: SliderBaseProps) {
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

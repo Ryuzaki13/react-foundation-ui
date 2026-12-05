@@ -13,6 +13,7 @@ export function ODataMultiSelect({
 	segment,
 	model: initialModel,
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	required,
@@ -35,6 +36,7 @@ export function ODataMultiSelect({
 	return (
 		<DeprecatedMultiSelect
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			required={required}
 			fieldError={fieldError}

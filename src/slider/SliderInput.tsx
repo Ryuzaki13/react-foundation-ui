@@ -176,6 +176,7 @@ export function SliderInput({
 	error,
 	onClearError,
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	disabled,
@@ -246,6 +247,7 @@ export function SliderInput({
 		<Popover open={open} onOpenChange={setOpen}>
 			<InputText
 				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
 				description={description}
 				placeholder={placeholder}
 				disabled={disabled}
@@ -292,6 +294,7 @@ export function SliderRangeInput({
 	error,
 	onClearError,
 	label,
+	labelVisuallyHidden,
 	description,
 	readonlyValueText,
 	placeholder,
@@ -427,6 +430,7 @@ export function SliderRangeInput({
 		<Popover open={open} onOpenChange={handleOpenChange}>
 			<InputUI
 				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
 				description={description}
 				disabled={disabled}
 				className={className}

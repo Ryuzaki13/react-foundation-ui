@@ -8,6 +8,7 @@ import { PickerFieldProps } from "./types";
 export function PickerField<TValue extends InputType>({
 	id,
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	size,
@@ -26,6 +27,7 @@ export function PickerField<TValue extends InputType>({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			size={size}

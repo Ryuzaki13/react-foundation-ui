@@ -79,6 +79,7 @@ function areTreeMultiSelectionsEqual(
 
 export function TreeMultiSelect({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder = "Выберите значения",
@@ -142,6 +143,7 @@ export function TreeMultiSelect({
 	return (
 		<TreePickerBase
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			placeholder={placeholder}

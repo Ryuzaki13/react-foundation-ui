@@ -58,6 +58,7 @@ export function SerializableSelect<
 	TOptionLabel extends keyof TOption
 >({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	placeholder,
@@ -79,6 +80,7 @@ export function SerializableSelect<
 	return (
 		<Select
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			placeholder={placeholder}

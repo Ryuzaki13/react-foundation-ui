@@ -27,6 +27,7 @@ export interface ODataTreeSelectProps
 
 export function ODataTreeSelect({
 	label,
+	labelVisuallyHidden,
 	description,
 	disabled,
 	required,
@@ -53,6 +54,7 @@ export function ODataTreeSelect({
 	return (
 		<TreeSelect
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			required={required}
 			fieldError={fieldError}

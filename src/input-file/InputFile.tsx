@@ -92,6 +92,7 @@ export function InputFile(props: InputFileProps) {
 		allowedMime,
 		maxBytes,
 		label,
+		labelVisuallyHidden,
 		description,
 		placeholder = "Выберите файл",
 		disabled = false,
@@ -208,6 +209,7 @@ export function InputFile(props: InputFileProps) {
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			className={className}

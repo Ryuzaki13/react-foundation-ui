@@ -48,6 +48,7 @@ export function SingleDateTimeInput({
 	value,
 	onChange,
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	disabled,
@@ -164,6 +165,7 @@ export function SingleDateTimeInput({
 		<Popover open={open} onOpenChange={handleOpenChange}>
 			<InputUI
 				label={label}
+				labelVisuallyHidden={labelVisuallyHidden}
 				description={description}
 				disabled={disabled}
 				size={size}

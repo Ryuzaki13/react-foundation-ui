@@ -23,6 +23,7 @@ export interface RadioButtonProps
  */
 export function RadioButton({
 	label,
+	labelVisuallyHidden,
 	description,
 	placeholder,
 	disabled,
@@ -66,7 +67,7 @@ export function RadioButton({
 					</div>
 				</div>
 				{text && (
-					<label htmlFor={id} className={uiStyles.uiLabel}>
+					<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
 						{text}
 					</label>
 				)}

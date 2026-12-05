@@ -19,6 +19,7 @@ export interface TextareaProps
  */
 export function Textarea({
 	label,
+	labelVisuallyHidden,
 	description,
 	className,
 	disabled,
@@ -40,6 +41,7 @@ export function Textarea({
 	return (
 		<InputUI
 			label={label}
+			labelVisuallyHidden={labelVisuallyHidden}
 			description={description}
 			disabled={disabled}
 			required={props.required}
