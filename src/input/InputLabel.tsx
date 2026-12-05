@@ -11,7 +11,7 @@ type InputLabelProps = Pick<UiBaseProps<never>, "label" | "labelVisuallyHidden">
 /** Скрывается весь label: подпись сохраняет доступность, но не оставляет отступы пустого элемента. */
 export function InputLabel({ label, labelVisuallyHidden, controlId, labelId }: InputLabelProps) {
 	return (
-		<label id={labelId} htmlFor={controlId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
+		<label id={labelId} htmlFor={controlId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 			{label}
 		</label>
 	);

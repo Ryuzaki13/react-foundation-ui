@@ -93,7 +93,7 @@ export function RadioGroup<T>({
 	return (
 		<div className={cn(uiStyles.uiElement, disabled && uiStyles.disabled, className)}>
 			{label && (
-				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
+				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 					{label}
 				</div>
 			)}

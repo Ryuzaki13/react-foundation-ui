@@ -67,7 +67,7 @@ export function RadioButton({
 					</div>
 				</div>
 				{text && (
-					<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
+					<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 						{text}
 					</label>
 				)}

@@ -85,7 +85,7 @@ export function Switch(props: SwitchProps) {
 	return (
 		<div className={cn(uiStyles.uiElement, disabled && uiStyles.disabled)} aria-disabled={disabled || undefined}>
 			{label && (
-				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
+				<div id={labelId} className={cn(uiStyles.uiLabel, labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 					{label}:
 				</div>
 			)}

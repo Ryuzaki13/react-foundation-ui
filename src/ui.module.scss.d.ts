@@ -10,6 +10,7 @@ declare const styles: {
   readonly uiInputContainer: "uiInputContainer";
   readonly uiLabelBase: "uiLabelBase";
   readonly uiLabel: "uiLabel";
+  readonly uiLabelVisuallyHidden: "uiLabelVisuallyHidden";
   readonly uiDescription: "uiDescription";
   readonly uiPlaceholder: "uiPlaceholder";
   readonly uiInputControl: "uiInputControl";

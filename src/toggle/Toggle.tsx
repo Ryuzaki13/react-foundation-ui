@@ -46,7 +46,7 @@ export function Toggle({
 	const fallbackAriaLabel = !text && !props["aria-label"] ? `${uncheckedText} / ${checkedText}` : undefined;
 
 	const labelElement = text ? (
-		<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && "visuallyHidden")}>
+		<label htmlFor={id} className={cn(uiStyles.uiLabel, labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 			{text}
 		</label>
 	) : null;

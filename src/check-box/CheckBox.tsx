@@ -73,7 +73,7 @@ export function CheckBox({
 				{text && (
 					<label
 						htmlFor={id}
-						className={cn(uiStyles.uiLabelBase, noWrap && "textNoWrap", labelVisuallyHidden && "visuallyHidden")}>
+						className={cn(uiStyles.uiLabelBase, noWrap && "textNoWrap", labelVisuallyHidden && uiStyles.uiLabelVisuallyHidden)}>
 						{text}
 					</label>
 				)}
