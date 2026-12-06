@@ -1,84 +1,161 @@
-import { act } from "react";
+import { StrictMode } from "react";
 
-import { type TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
-import { createRoot } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 
-import { TreeTable, type TreeTableProps } from "./TreeTable";
-
-type ExpansionRow = Readonly<{ id: string; parentId: string | null; value: string }>;
-
-const hierarchy: TreeTableProps<ExpansionRow>["hierarchy"] = {
-	getRowId: (row) => row.id,
-	getParentRowId: (row) => row.parentId
-};
-const columns: readonly TableColumnDef<ExpansionRow>[] = [
-	{ id: "value", header: "Значение", cell: ({ row }) => <span data-tree-row-id={row.original.id}>{row.original.value}</span> }
-];
-const initialRows: readonly ExpansionRow[] = [
-	{ id: "root", parentId: null, value: "Исходный снимок" },
-	{ id: "child", parentId: "root", value: "Исходное значение" }
-];
-const cleanups: Array<() => Promise<void>> = [];
-
-beforeEach(() => vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true));
-afterEach(async () => {
-	for (const cleanup of cleanups.splice(0)) await cleanup();
-	vi.unstubAllGlobals();
-});
-
-async function mount(props: Partial<TreeTableProps<ExpansionRow>> = {}) {
-	const container = document.createElement("div");
-	document.body.append(container);
-	const root = createRoot(container);
-	const onExpandedRowIdsChange = vi.fn<(ids: string[]) => void>();
-	const rerender = async (data: readonly ExpansionRow[]) => {
-		await act(async () =>
-			root.render(
-				<TreeTable {...props} data={data} columns={columns} hierarchy={hierarchy} onExpandedRowIdsChange={onExpandedRowIdsChange} />
-			)
-		);
-	};
-	const toggle = async () => {
-		const button = container.querySelector<HTMLButtonElement>('[data-ui="tree-table-expander"]');
-		if (!button) throw new Error("Не найдено действие раскрытия узла.");
-		await act(async () => button.click());
-	};
-	cleanups.push(async () => {
-		await act(async () => root.unmount());
-		container.remove();
-	});
-	await rerender(props.data ?? initialRows);
-	return { container, rerender, toggle, onExpandedRowIdsChange };
-}
+import { type TreeTableProps } from "./model/treeTableTypes";
+import { TreeTable } from "./TreeTable";
+import {
+	expansionColumns as columns,
+	expansionHierarchy as hierarchy,
+	expansionRows as initialRows,
+	TreeTableExpansionFeedback,
+	type ExpansionRow
+} from "./TreeTableExpansionFeedback.fixture.test";
 
 describe("TreeTable: раскрытие при обновлении снимка", () => {
-	it("сохраняет раскрытый узел при замене объектов с теми же IDs и показывает обновлённого потомка", async () => {
-		const mounted = await mount();
-		await mounted.toggle();
-		expect(mounted.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
-		await mounted.rerender(initialRows.map((row) => ({ ...row, value: `${row.value}: обновлено` })));
-		expect(mounted.container.querySelector('[data-tree-row-id="child"]')?.textContent).toBe("Исходное значение: обновлено");
-		expect(mounted.onExpandedRowIdsChange).toHaveBeenLastCalledWith(["root"]);
+	it.each([{ expandFirstLevel: true }, { defaultExpandedRowIds: ["root"] }] satisfies Partial<TreeTableProps<ExpansionRow>>[])(
+		"отдаёт начальное раскрытие уже при SSR (%j)",
+		(options) => {
+			const html = renderToStaticMarkup(<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} {...options} />);
+			const container = document.createElement("div");
+			container.innerHTML = html;
+
+			expect(container.querySelector('[data-tree-row-id="child"]')?.textContent).toBe("Исходное значение");
+			expect(container.querySelector('[data-ui="tree-table-expander"]')?.getAttribute("aria-expanded")).toBe("true");
+		}
+	);
+
+	it("сохраняет раскрытый узел при замене объектов с теми же IDs и показывает обновлённого потомка", () => {
+		const onExpandedRowIdsChange = vi.fn<(ids: string[]) => void>();
+		const view = render(
+			<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} onExpandedRowIdsChange={onExpandedRowIdsChange} />
+		);
+
+		fireEvent.click(screen.getByRole("button", { expanded: false }));
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
+
+		view.rerender(
+			<TreeTable
+				data={initialRows.map((row) => ({ ...row, value: `${row.value}: обновлено` }))}
+				columns={columns}
+				hierarchy={{ ...hierarchy }}
+				onExpandedRowIdsChange={onExpandedRowIdsChange}
+			/>
+		);
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')?.textContent).toBe("Исходное значение: обновлено");
+		expect(onExpandedRowIdsChange.mock.calls).toEqual([[[]], [["root"]]]);
 	});
 
-	it("удаляет раскрытие исчезнувшего узла и не восстанавливает его при последующем возвращении", async () => {
-		const mounted = await mount();
-		await mounted.toggle();
+	it("удаляет раскрытие исчезнувшего узла и не восстанавливает его при последующем возвращении", () => {
+		const onExpandedRowIdsChange = vi.fn<(ids: string[]) => void>();
+		const view = render(
+			<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} onExpandedRowIdsChange={onExpandedRowIdsChange} />
+		);
+
+		fireEvent.click(screen.getByRole("button", { expanded: false }));
+
 		const other: ExpansionRow = { id: "other", parentId: null, value: "Другой узел" };
-		await mounted.rerender([other]);
-		expect(mounted.onExpandedRowIdsChange).toHaveBeenLastCalledWith([]);
-		await mounted.rerender([...initialRows, other]);
-		expect(mounted.container.querySelector('[data-tree-row-id="child"]')).toBeNull();
+		view.rerender(<TreeTable data={[other]} columns={columns} hierarchy={hierarchy} onExpandedRowIdsChange={onExpandedRowIdsChange} />);
+
+		expect(onExpandedRowIdsChange).toHaveBeenLastCalledWith([]);
+
+		view.rerender(
+			<TreeTable
+				data={[...initialRows, other]}
+				columns={columns}
+				hierarchy={hierarchy}
+				onExpandedRowIdsChange={onExpandedRowIdsChange}
+			/>
+		);
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).toBeNull();
 	});
 
-	it("применяет стартовое раскрытие после загрузки, но сохраняет последующее сворачивание пользователя", async () => {
-		const mounted = await mount({ data: [], expandFirstLevel: true });
-		await mounted.rerender(initialRows);
-		expect(mounted.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
-		await mounted.toggle();
-		await mounted.rerender(initialRows.map((row) => ({ ...row })));
-		expect(mounted.container.querySelector('[data-tree-row-id="child"]')).toBeNull();
-		expect(mounted.onExpandedRowIdsChange).toHaveBeenLastCalledWith([]);
+	it("применяет стартовое раскрытие после загрузки, но сохраняет последующее сворачивание пользователя", () => {
+		const view = render(<TreeTable data={[]} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+
+		view.rerender(<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
+
+		fireEvent.click(screen.getByRole("button", { expanded: true }));
+		view.rerender(<TreeTable data={initialRows.map((row) => ({ ...row }))} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).toBeNull();
+	});
+
+	it("повторно применяет стартовое раскрытие после пустого снимка", () => {
+		const view = render(<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+
+		fireEvent.click(screen.getByRole("button", { expanded: true }));
+		view.rerender(<TreeTable data={[]} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+		view.rerender(<TreeTable data={initialRows} columns={columns} hierarchy={hierarchy} expandFirstLevel />);
+
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
+	});
+
+	it("не публикует промежуточное свёрнутое состояние и повторные уведомления в StrictMode", () => {
+		const onExpandedRowIdsChange = vi.fn<(ids: string[]) => void>();
+
+		render(
+			<StrictMode>
+				<TreeTable
+					data={initialRows}
+					columns={columns}
+					hierarchy={hierarchy}
+					expandFirstLevel
+					onExpandedRowIdsChange={onExpandedRowIdsChange}
+				/>
+			</StrictMode>
+		);
+
+		expect(screen.getByRole("button", { expanded: true })).toBeDefined();
+		expect(onExpandedRowIdsChange.mock.calls).toEqual([[["root"]]]);
+	});
+
+	it("не образует feedback loop при сохранении раскрытия в родительском state и inline hierarchy", () => {
+		const onExpansionChange = vi.fn<(ids: string[]) => void>();
+
+		render(<TreeTableExpansionFeedback onExpansionChange={onExpansionChange} />);
+
+		expect(screen.getByRole("status").textContent).toBe("root");
+		expect(onExpansionChange.mock.calls).toEqual([[["root"]]]);
+	});
+
+	it("разделяет раскрытие ветки и активацию исходной строки", () => {
+		const onRowClick = vi.fn<(row: ExpansionRow) => void>();
+		const onRowSelectionChange = vi.fn<(rows: ExpansionRow[]) => void>();
+		const view = render(
+			<TreeTable
+				data={initialRows}
+				columns={columns}
+				hierarchy={hierarchy}
+				selectionMode="single"
+				onRowClick={onRowClick}
+				onRowSelectionChange={onRowSelectionChange}
+			/>
+		);
+		const expander = screen.getByRole("button", { expanded: false });
+
+		fireEvent.click(expander);
+
+		expect(expander.getAttribute("aria-expanded")).toBe("true");
+		expect(view.container.querySelector('[data-tree-row-id="child"]')).not.toBeNull();
+		expect(onRowClick).not.toHaveBeenCalled();
+		expect(onRowSelectionChange.mock.calls).toEqual([[[]]]);
+
+		const rootContent = view.container.querySelector('[data-tree-row-id="root"]');
+
+		if (!rootContent) throw new Error("Для активации нужна исходная корневая строка.");
+
+		fireEvent.click(rootContent);
+
+		expect(onRowClick).toHaveBeenCalledExactlyOnceWith(initialRows[0]);
+		expect(onRowClick.mock.calls[0]?.[0]).toBe(initialRows[0]);
+		expect(onRowSelectionChange).toHaveBeenLastCalledWith([initialRows[0]]);
 	});
 });

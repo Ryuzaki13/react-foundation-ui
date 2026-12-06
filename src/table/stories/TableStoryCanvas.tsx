@@ -1,5 +1,6 @@
 import { type StoryArgsUpdater } from "../../development/storybook/createControlledStoryRender";
-import { Table, type TableProps } from "../Table";
+import { type TableProps } from "../model/tableTypes";
+import { Table } from "../Table";
 
 type TableStoryCanvasProps<TData extends object> = {
 	readonly args: TableProps<TData>;

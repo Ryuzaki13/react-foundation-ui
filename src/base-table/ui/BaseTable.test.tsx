@@ -29,6 +29,12 @@ describe("BaseTable", () => {
 		expect(table.getByRole("cell", { name: "Нет данных" }).getAttribute("colspan")).toBe("2");
 		expect(table.queryByRole("cell", { name: "Загрузка..." })).toBeNull();
 
+		view.rerender(<BaseTableHarness data={[]} isFetching />);
+		table = within(screen.getByRole("table"));
+
+		expect(table.getByRole("cell", { name: "Загрузка..." }).getAttribute("colspan")).toBe("2");
+		expect(table.queryByRole("cell", { name: "Нет данных" })).toBeNull();
+
 		view.rerender(<BaseTableHarness isFetching columnVisibility={{ division: false }} />);
 		table = within(screen.getByRole("table"));
 

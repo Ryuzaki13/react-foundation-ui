@@ -7,7 +7,7 @@ import { ContextMenu } from "../../context-menu";
 import { type StoryArgsUpdater } from "../../development/storybook/createControlledStoryRender";
 import { FlexContainer } from "../../flex";
 import { TableSortingMenuItems, type TableSortingMenuAction } from "../../table-sorting";
-import { type TableProps } from "../Table";
+import { type TableProps } from "../model/tableTypes";
 
 import { BatchSortingContext, nextBatchSort, sortTableBatches, type BatchSort, type DealFormattingRow } from "./tableBatchSorting";
 import { TableStoryCanvas } from "./TableStoryCanvas";

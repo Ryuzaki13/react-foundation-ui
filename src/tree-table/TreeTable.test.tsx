@@ -3,7 +3,7 @@ import { type TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { TreeTable, type TreeTableProps } from "./TreeTable";
+import { TreeTable, type TreeTableProps } from "./index";
 
 type DemoRow = {
 	id: string;
@@ -448,7 +448,8 @@ describe("TreeTable formatting integration", () => {
 
 		expect(html).toContain("headerCellPinnedStart");
 		expect(html).toContain("bodyCellPinnedStart");
-		expect(html).toContain("Развернуть строку");
+		expect(html).toContain("Свернуть строку");
+		expect(html).toContain("Экспорт");
 		expect(html).toContain("padding-inline-start:calc(0 * 1em)");
 	});
 
@@ -520,6 +521,7 @@ describe("TreeTable formatting integration", () => {
 			/>
 		);
 
-		expect(html).toContain("bodyCellMergedWithNext");
+		expect(html).not.toContain("bodyCellMergedWithNext");
+		expect(html.match(/ДВД/g)?.length).toBe(3);
 	});
 });

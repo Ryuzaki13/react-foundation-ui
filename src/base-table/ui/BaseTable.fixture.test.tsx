@@ -1,7 +1,9 @@
 import { foundationTableFeatures, type TableColumnDef, type TableColumnVisibilityState } from "@ryuzaki13/react-foundation-lib/table";
 import { useTable } from "@tanstack/react-table";
 
-import { BaseTable, type BaseTableProps } from "./BaseTable";
+import { type BaseTableProps } from "../model/baseTableTypes";
+
+import { BaseTable } from "./BaseTable";
 
 type DemoRow = {
 	id: string;

@@ -893,7 +893,9 @@ describe("Table formatting integration", () => {
 			<Table data={[{ id: "1", amount: 100, status: "Готово" }]} columns={columns} getRowId={(row) => row.id} />
 		);
 
-		const groupHeader = [...renderedContainer.querySelectorAll("thead th")].find((header) => header.textContent === "Показатели");
+		const groupHeader = [...renderedContainer.querySelectorAll<HTMLTableCellElement>("thead th")].find(
+			(header) => header.textContent === "Показатели"
+		);
 		expect(groupHeader?.colSpan).toBe(2);
 	});
 

@@ -1,15 +1,14 @@
-import { useMemo, useState, type ComponentType } from "react";
+import { useMemo, useState } from "react";
 
 import { odataMetadataQueryOptions, useODataTableColumns } from "@ryuzaki13/react-foundation-api/odata";
-import { EntityMetadata, ServiceMetadata, type EntityColumnProperty } from "@ryuzaki13/react-foundation-lib/odata-service";
+import { type EntityMetadata, type ServiceMetadata, type EntityColumnProperty } from "@ryuzaki13/react-foundation-lib/odata-service";
 import { createQueryClient } from "@ryuzaki13/react-foundation-lib/query-client";
 import { createTableColumnsFromODataMetadata, type TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
+import { type Decorator, type Meta, type StoryObj } from "@storybook/react-vite";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import { createControlledStoryRender, type StoryArgsUpdater } from "../../development/storybook/createControlledStoryRender";
-import { TreeTable, type TreeTableProps } from "../TreeTable";
-
-import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
+import { TreeTable, type TreeTableProps } from "../index";
 
 interface FinancialRow {
 	id: string;
@@ -554,7 +553,7 @@ function HookEnrichTreeTableStory({
 
 const meta = {
 	title: "UI/TreeTable",
-	component: TreeTable as unknown as ComponentType<TreeTableProps<FinancialRow>>,
+	component: TreeTable<FinancialRow>,
 	args: {
 		title: "Финансовые показатели",
 		data: demoRows,
@@ -582,7 +581,7 @@ const meta = {
 			control: "boolean"
 		},
 		data: {
-			description: "Плоский источник данных OData.",
+			description: "Плоский источник строк.",
 			control: false
 		},
 		columns: {

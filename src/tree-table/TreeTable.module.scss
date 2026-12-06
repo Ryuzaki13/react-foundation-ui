@@ -1,49 +1,13 @@
-.treeColumnCell {
-	padding-inline-start: var(--space-sm);
-}
-
-.selectedIndicatorCell {
-	box-shadow: inset var(--focus-width) 0 0 var(--selection-border);
-
-	tr[tabindex="0"]:hover & {
-		box-shadow: inset var(--focus-width) 0 0 var(--selection-border-hover);
-	}
-
-	tr[tabindex="0"]:active & {
-		box-shadow: inset var(--focus-width) 0 0 var(--selection-border-pressed);
-	}
-}
-
-.treeCell {
-	display: flex;
-	align-items: center;
-	gap: var(--space-xs);
+.treeCell,
+.treeCellContent {
 	min-width: 0;
 }
 
 .treeCellContent {
-	min-width: 0;
 	flex: 1 1 auto;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-}
-
-.expanderButton {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	padding: 0;
-	border: 0;
-	border-radius: var(--radius-sm);
-	background: transparent;
-	color: inherit;
-	cursor: pointer;
-
-	&:hover {
-		background-color: var(--bg-hover);
-		color: var(--text-primary);
-	}
 }
 
 .expanderButton,
@@ -51,8 +15,4 @@
 	flex: 0 0 var(--control-height);
 	width: var(--control-height);
 	height: var(--control-height);
-}
-
-.sentinel {
-	height: 1px;
 }

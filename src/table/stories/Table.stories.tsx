@@ -1,12 +1,14 @@
-import { useMemo, useState, type ComponentType } from "react";
+import { useMemo, useState } from "react";
 
 import { odataMetadataQueryOptions, useODataTableColumns } from "@ryuzaki13/react-foundation-api/odata";
+import { type EntityColumnProperty, type EntityMetadata, type ServiceMetadata } from "@ryuzaki13/react-foundation-lib/odata-service";
 import { createQueryClient } from "@ryuzaki13/react-foundation-lib/query-client";
 import {
 	enrichTableColumnsWithODataFormatting,
 	type TableColumnDef,
 	type TableColumnSizingState
 } from "@ryuzaki13/react-foundation-lib/table";
+import { type Decorator, type Meta, type StoryObj } from "@storybook/react-vite";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import { Badge } from "../../badge";
@@ -14,15 +16,13 @@ import { Button } from "../../button";
 import { createControlledStoryRender, type StoryArgsUpdater } from "../../development/storybook/createControlledStoryRender";
 import { FlexContainer } from "../../flex";
 import { Sortable } from "../../sortable";
-import { Table, type TableProps } from "../Table";
+import { type TableProps } from "../model/tableTypes";
+import { Table } from "../Table";
 
 import { AllFeaturesTableDemo, type AllFeaturesTableArgs } from "./AllFeaturesTableDemo";
 import { BatchSortHeader } from "./BatchSortHeader";
 import { type DealFormattingRow } from "./tableBatchSorting";
 import { TableStoryCanvas } from "./TableStoryCanvas";
-
-import type { EntityColumnProperty, EntityMetadata, ServiceMetadata } from "@ryuzaki13/react-foundation-lib/odata-service";
-import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
 
 interface DealRow {
 	id: string;
@@ -544,7 +544,7 @@ function HookEnrichTableStory({
 
 const meta = {
 	title: "UI/Table",
-	component: Table as unknown as ComponentType<TableProps<DealRow>>,
+	component: Table<DealRow>,
 	args: {
 		title: "Сделки",
 		data: demoRows,
