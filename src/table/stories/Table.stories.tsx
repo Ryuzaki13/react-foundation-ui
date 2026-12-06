@@ -591,7 +591,7 @@ const meta = {
 			control: false
 		},
 		minHeight: {
-			description: "Минимальная высота scroll-области таблицы в em или процентах.",
+			description: "Минимальная высота корневого контейнера в em или процентах; по умолчанию не задана.",
 			control: "text"
 		},
 		columnVisibility: {
@@ -897,6 +897,7 @@ export const ReachEnd: DealStory = {
  */
 export const Loading: DealStory = {
 	args: {
+		data: [],
 		isLoading: true
 	},
 	render: renderDealTableStory

@@ -845,6 +845,7 @@ export const Empty: FinancialStory = {
  */
 export const Loading: FinancialStory = {
 	args: {
+		data: [],
 		isLoading: true
 	},
 	render: renderFinancialTreeTableStory

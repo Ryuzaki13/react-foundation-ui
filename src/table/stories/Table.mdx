@@ -42,7 +42,8 @@ const columns = [
 <Controls of={TableStories.Basic} />
 
 ```tsx
-import { Table, type TableColumnDef } from "@ryuzaki13/react-foundation-ui";
+import { type TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
+import { Table } from "@ryuzaki13/react-foundation-ui/table";
 
 interface DealRow {
 	id: string;
@@ -73,7 +74,11 @@ const columns: TableColumnDef<DealRow>[] = [
 ];
 
 export function Example({ rows }: { rows: DealRow[] }) {
-	return <Table data={rows} columns={columns} getRowId={(row) => row.id} selectionMode="single" height="20em" />;
+	return (
+		<div style={{ height: "20em" }}>
+			<Table data={rows} columns={columns} getRowId={(row) => row.id} selectionMode="single" />
+		</div>
+	);
 }
 ```
 
@@ -210,7 +215,9 @@ function DealsTable({ rows }: { rows: DealRow[] }) {
 
 - Компонент принимает именно плоский массив строк и не содержит древовидной логики.
 - Поведение `selectionMode` идентично `TreeTable`: `single` не снимает выбор повторным кликом по уже выбранной строке.
-- `height` и ширины колонок можно задавать строками в `em`, `rem`, `%` и других CSS-единицах; числовые значения трактуются как `em`.
+- `title` выводится как нативный `caption`, задаёт доступное имя таблицы и прокручивается вместе с её содержимым; заголовки колонок остаются закреплёнными сверху scroll-области.
+- Высоту области прокрутки задаёт внешний контейнер. Минимальная высота по умолчанию не задана; при необходимости `minHeight` принимает строки в `em` или `%` и применяется к корневому контейнеру таблицы.
+- `meta.width` принимает число в `em`, строки в `em`, `px`, `%` или `auto`. Числа в `columnSizing` измеряются в `columnSizingUnit`: по умолчанию `px`, при `columnSizingUnit="em"` — в `em`.
 - `onReachEnd` срабатывает внутри scroll-контейнера и подходит для постепенной догрузки длинного списка.
 - `Table` не зависит от OData напрямую и продолжает работать на plain local data без metadata.
 

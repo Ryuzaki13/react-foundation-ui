@@ -31,7 +31,6 @@ import { cn, handleKeyboardActivation } from "@ryuzaki13/react-foundation-lib/ut
 import { flexRender } from "@tanstack/react-table";
 
 import { ContextMenu } from "../../context-menu";
-import { GridContainer } from "../../grid";
 import { LoadingMessage, NoData, Scrollable } from "../../misc";
 import { getSortableReorderResult, Sortable } from "../../sortable";
 import { BaseTableColumnState, buildBaseTableColumnLayout, getStartPinnedColumnOffsets } from "../lib/columnPinning";
@@ -210,7 +209,7 @@ export function BaseTable<TData extends object>({
 	isLoading,
 	isFetching,
 	className,
-	minHeight = "15em",
+	minHeight,
 	tableClassName,
 	tableWidth = TABLE_WIDTH_MODE_AUTO,
 	columnSizingUnit = "px",
@@ -420,133 +419,136 @@ export function BaseTable<TData extends object>({
 	};
 
 	return (
-		<GridContainer
-			templateRows={hasTitle ? "auto 1fr" : "1fr"}
-			className={cn("overflowHidden w100 h100", styles.root, className)}
-			style={{ minHeight }}>
-			{hasTitle && <h3 className="marginBottomXs">{title}</h3>}
+		<div className={cn(styles.root, className)} style={{ minHeight }}>
+			<Scrollable ref={scrollableRef} className="w100 h100">
+				<>
+					<table
+						id={id}
+						className={cn(styles.table, tableClassName)}
+						style={columnsWidth ? { width: columnsWidth, tableLayout: "fixed" } : undefined}>
+						{hasTitle && <caption>{title}</caption>}
 
-			<div className="overflowHidden relative w100 h100">
-				<Scrollable ref={scrollableRef} className="w100 h100">
-					<>
-						<table
-							id={id}
-							className={cn(styles.table, tableClassName)}
-							style={columnsWidth ? { width: columnsWidth, tableLayout: "fixed" } : undefined}>
-							<colgroup>
-								{columnLayout.map((column) => (
-									<col key={column.id} style={column.width ? { width: column.width } : undefined} />
-								))}
-							</colgroup>
+						<colgroup>
+							{columnLayout.map((column) => (
+								<col key={column.id} style={column.width ? { width: column.width } : undefined} />
+							))}
+						</colgroup>
 
-							<thead className={cn("stickyTop", styles.head)}>
-								{enableColumnReordering ? (
-									<Sortable.Root
-										sensors={sensors}
-										modifiers={[restrictToHorizontalAxis]}
-										onDragEnd={handleHeaderColumnDragEnd}>
-										<Sortable.Container containerId="base-table-header" items={visibleColumnIds} layout="horizontal">
-											{orderedHeaderGroups.map((headers, headerGroupIndex) => (
-												<tr key={`header-group-${headerGroupIndex}`}>
-													{headers.map((header) => {
-														const { isPinnedStart, insetInlineStart, isPinnedBoundary } =
-															resolveHeaderPinnedStartState(header, startPinnedOffsets, lastPinnedColumnId);
-														const isDragDisabled =
-															header.isPlaceholder ||
-															!visibleColumnIdSet.has(header.column.id) ||
-															pinnedStartColumnIdSet.has(header.column.id);
+						<thead className={cn("stickyTop", styles.head)}>
+							{enableColumnReordering ? (
+								<Sortable.Root
+									sensors={sensors}
+									modifiers={[restrictToHorizontalAxis]}
+									onDragEnd={handleHeaderColumnDragEnd}>
+									<Sortable.Container containerId="base-table-header" items={visibleColumnIds} layout="horizontal">
+										{orderedHeaderGroups.map((headers, headerGroupIndex) => (
+											<tr key={`header-group-${headerGroupIndex}`}>
+												{headers.map((header) => {
+													const { isPinnedStart, insetInlineStart, isPinnedBoundary } =
+														resolveHeaderPinnedStartState(header, startPinnedOffsets, lastPinnedColumnId);
+													const isDragDisabled =
+														header.isPlaceholder ||
+														!visibleColumnIdSet.has(header.column.id) ||
+														pinnedStartColumnIdSet.has(header.column.id);
 
-														return (
-															<BaseTableHeaderCell
-																key={header.id}
-																header={header}
-																isPinnedStart={isPinnedStart}
-																insetInlineStart={insetInlineStart}
-																isPinnedBoundary={isPinnedBoundary}
-																isDragDisabled={isDragDisabled}
-																enableColumnResizing={enableColumnResizing}
-																enableColumnReordering={enableColumnReordering}
-																columnResizeMinWidth={columnResizeMinWidth}
-																columnSizingUnit={columnSizingUnit}
-																renderHeaderContent={renderHeaderContent}
-																onResizeColumn={handleResizeColumn}
-																onResetColumnWidth={handleResetColumnWidth}
-															/>
-														);
-													})}
-												</tr>
-											))}
-										</Sortable.Container>
-									</Sortable.Root>
-								) : (
-									orderedHeaderGroups.map((headers, headerGroupIndex) => (
-										<tr key={`header-group-${headerGroupIndex}`}>
-											{headers.map((header) => {
-												const { isPinnedStart, insetInlineStart, isPinnedBoundary } = resolveHeaderPinnedStartState(
-													header,
-													startPinnedOffsets,
-													lastPinnedColumnId
-												);
+													return (
+														<BaseTableHeaderCell
+															key={header.id}
+															header={header}
+															isPinnedStart={isPinnedStart}
+															insetInlineStart={insetInlineStart}
+															isPinnedBoundary={isPinnedBoundary}
+															isDragDisabled={isDragDisabled}
+															enableColumnResizing={enableColumnResizing}
+															enableColumnReordering={enableColumnReordering}
+															columnResizeMinWidth={columnResizeMinWidth}
+															columnSizingUnit={columnSizingUnit}
+															renderHeaderContent={renderHeaderContent}
+															onResizeColumn={handleResizeColumn}
+															onResetColumnWidth={handleResetColumnWidth}
+														/>
+													);
+												})}
+											</tr>
+										))}
+									</Sortable.Container>
+								</Sortable.Root>
+							) : (
+								orderedHeaderGroups.map((headers, headerGroupIndex) => (
+									<tr key={`header-group-${headerGroupIndex}`}>
+										{headers.map((header) => {
+											const { isPinnedStart, insetInlineStart, isPinnedBoundary } = resolveHeaderPinnedStartState(
+												header,
+												startPinnedOffsets,
+												lastPinnedColumnId
+											);
 
-												return (
-													<BaseTableHeaderCell
-														key={header.id}
-														header={header}
-														isPinnedStart={isPinnedStart}
-														insetInlineStart={insetInlineStart}
-														isPinnedBoundary={isPinnedBoundary}
-														isDragDisabled
-														enableColumnResizing={enableColumnResizing}
-														enableColumnReordering={enableColumnReordering}
-														columnResizeMinWidth={columnResizeMinWidth}
-														columnSizingUnit={columnSizingUnit}
-														renderHeaderContent={renderHeaderContent}
-														onResizeColumn={handleResizeColumn}
-														onResetColumnWidth={handleResetColumnWidth}
-													/>
-												);
-											})}
-										</tr>
-									))
-								)}
-							</thead>
-
-							<tbody>
-								{rowReordering ? (
-									<Sortable.Root
-										sensors={sensors}
-										modifiers={[restrictToVerticalAxis]}
-										onDragEnd={rowReordering.onDragEnd}>
-										<Sortable.Container
-											containerId={rowReordering.containerId ?? "base-table-body"}
-											items={rowIds}
-											layout="vertical">
-											{rowModel.rows.map(renderBodyRow)}
-										</Sortable.Container>
-									</Sortable.Root>
-								) : (
-									rowModel.rows.map(renderBodyRow)
-								)}
-
-								{isFetching && hasRows && (
-									<tr>
-										<td colSpan={Math.max(visibleColumns.length, 1)}>
-											<LoadingMessage />
-										</td>
+											return (
+												<BaseTableHeaderCell
+													key={header.id}
+													header={header}
+													isPinnedStart={isPinnedStart}
+													insetInlineStart={insetInlineStart}
+													isPinnedBoundary={isPinnedBoundary}
+													isDragDisabled
+													enableColumnResizing={enableColumnResizing}
+													enableColumnReordering={enableColumnReordering}
+													columnResizeMinWidth={columnResizeMinWidth}
+													columnSizingUnit={columnSizingUnit}
+													renderHeaderContent={renderHeaderContent}
+													onResizeColumn={handleResizeColumn}
+													onResetColumnWidth={handleResetColumnWidth}
+												/>
+											);
+										})}
 									</tr>
-								)}
-							</tbody>
-						</table>
+								))
+							)}
+						</thead>
 
-						{afterTableContent}
-					</>
-				</Scrollable>
+						<tbody>
+							{rowReordering ? (
+								<Sortable.Root sensors={sensors} modifiers={[restrictToVerticalAxis]} onDragEnd={rowReordering.onDragEnd}>
+									<Sortable.Container
+										containerId={rowReordering.containerId ?? "base-table-body"}
+										items={rowIds}
+										layout="vertical">
+										{rowModel.rows.map(renderBodyRow)}
+									</Sortable.Container>
+								</Sortable.Root>
+							) : (
+								rowModel.rows.map(renderBodyRow)
+							)}
 
-				<div className="absolute inset0 border" style={{ pointerEvents: "none", zIndex: 20 }}>
-					{!isLoading && !isFetching && !hasRows && <NoData />}
-					{isLoading && !hasRows && <LoadingMessage className="h100 w100" />}
-				</div>
-			</div>
-		</GridContainer>
+							{isFetching && hasRows && (
+								<tr>
+									<td colSpan={Math.max(visibleColumns.length, 1)}>
+										<LoadingMessage />
+									</td>
+								</tr>
+							)}
+
+							{!isLoading && !isFetching && !hasRows && (
+								<tr>
+									<td colSpan={Math.max(visibleColumns.length, 1)}>
+										<NoData />
+									</td>
+								</tr>
+							)}
+
+							{isLoading && !hasRows && (
+								<tr>
+									<td colSpan={Math.max(visibleColumns.length, 1)}>
+										<LoadingMessage />
+									</td>
+								</tr>
+							)}
+						</tbody>
+					</table>
+
+					{afterTableContent}
+				</>
+			</Scrollable>
+		</div>
 	);
 }

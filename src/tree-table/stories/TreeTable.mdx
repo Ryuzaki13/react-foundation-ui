@@ -26,7 +26,8 @@ import * as TreeTableStories from "./TreeTable.stories";
 <Controls of={TreeTableStories.Basic} />
 
 ```tsx
-import { TreeTable, type TableColumnDef } from "@ryuzaki13/react-foundation-ui";
+import { type TableColumnDef } from "@ryuzaki13/react-foundation-lib/table";
+import { TreeTable } from "@ryuzaki13/react-foundation-ui/tree-table";
 
 interface MetricRow {
 	id: string;
@@ -59,18 +60,19 @@ const columns: TableColumnDef<MetricRow>[] = [
 
 export function Example({ rows }: { rows: MetricRow[] }) {
 	return (
-		<TreeTable
-			data={rows}
-			columns={columns}
-			hierarchy={{
-				getRowId: (row) => row.id,
-				getParentRowId: (row) => row.parentId
-			}}
-			selectionMode="single"
-			expandFirstLevel
-			height="22em"
-			indentSize={1}
-		/>
+		<div style={{ height: "22em" }}>
+			<TreeTable
+				data={rows}
+				columns={columns}
+				hierarchy={{
+					getRowId: (row) => row.id,
+					getParentRowId: (row) => row.parentId
+				}}
+				selectionMode="single"
+				expandFirstLevel
+				indentSize={1}
+			/>
+		</div>
 	);
 }
 ```
@@ -163,6 +165,8 @@ function FinanceTree({ rows }: { rows: MetricRow[] }) {
 ## Что важно знать
 
 - Компонент принимает плоский массив строк и сам восстанавливает иерархию по `id` и `parentId`.
+- `title` выводится как нативный `caption`, задаёт доступное имя таблицы и прокручивается вместе с её содержимым; заголовки колонок остаются закреплёнными сверху scroll-области.
+- Высоту области прокрутки задаёт внешний контейнер. Минимальная высота по умолчанию не задана; отдельных props `height` и `minHeight` у `TreeTable` нет.
 - Если родитель не найден, строка не теряется и отображается как корневая.
 - Циклические связи не приводят к бесконечной рекурсии: проблемный фрагмент дерева отсекается.
 - `defaultExpandedRowIds` дополняет `expandFirstLevel` только на первом появлении данных.
