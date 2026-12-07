@@ -9,10 +9,13 @@ import { Button } from "../../button/Button";
 import { createControlledStoryRender } from "../../development/storybook/createControlledStoryRender";
 import { GridContainer } from "../../grid";
 import { Input } from "../../input/Input";
+import { ModalManagerProvider } from "../../modal";
 import { Popover, type PopoverProps } from "../components/Popover";
 import { type PopoverContentProps } from "../components/PopoverContent";
 import { type PopoverTriggerProps } from "../components/PopoverTrigger";
 import { FloatingPopover } from "../FloatingPopover";
+
+import { BlockingPopoverContent } from "./BlockingPopoverContent";
 
 const placements = [
 	"top",
@@ -39,6 +42,8 @@ const meta = {
 	args: {
 		children: null,
 		placement: "bottom",
+		strategy: "absolute",
+		modal: false,
 		open: false,
 		defaultOpen: false,
 		onOpenChange: fn<(open: boolean) => void>(),
@@ -61,6 +66,15 @@ const meta = {
 			description: "Предпочтительное положение панели относительно trigger.",
 			control: "select",
 			options: placements
+		},
+		modal: {
+			description: "Блокирует фон общим backdrop, сохраняя положение возле trigger.",
+			control: "boolean"
+		},
+		strategy: {
+			description: "Система координат Floating UI.",
+			control: "inline-radio",
+			options: ["absolute", "fixed"]
 		},
 		open: {
 			description: "Контролируемая видимость popover.",
@@ -120,7 +134,13 @@ function PopoverStoryCanvas({ args, updateArgs, trigger, children, contentSemant
 	};
 
 	return (
-		<Popover placement={args.placement} open={args.open} defaultOpen={args.defaultOpen} onOpenChange={onOpenChange}>
+		<Popover
+			placement={args.placement}
+			strategy={args.strategy}
+			modal={args.modal}
+			open={args.open}
+			defaultOpen={args.defaultOpen}
+			onOpenChange={onOpenChange}>
 			<Popover.Trigger passive={args.passive}>{trigger(args.open === true)}</Popover.Trigger>
 			<Popover.Content
 				onClose={() => args.onClose?.()}
@@ -272,4 +292,29 @@ export const TooltipAsChild: Story = {
 			</GridContainer>
 		);
 	}
+};
+
+/** Блокировка остаётся у общего UI-слоя, содержимое и размер задаёт потребитель. */
+export const Blocking: Story = {
+	args: { modal: true, strategy: "fixed", closeOnOutside: false },
+	decorators: [
+		(story) => {
+			const Story = story;
+
+			return (
+				<ModalManagerProvider>
+					<Story />
+				</ModalManagerProvider>
+			);
+		}
+	],
+	render: createControlledStoryRender<PopoverStoryArgs>((args, updateArgs) => (
+		<PopoverStoryCanvas
+			args={args}
+			updateArgs={updateArgs}
+			trigger={() => <button type="button">Настроить запись</button>}
+			contentSemantics={{ role: "dialog", "aria-label": "Настройка записи" }}
+			children={({ setClose }) => <BlockingPopoverContent onClose={setClose} />}
+		/>
+	))
 };

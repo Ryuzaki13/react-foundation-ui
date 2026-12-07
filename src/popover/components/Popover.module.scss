@@ -21,3 +21,10 @@
 		--floating-panel-background: var(--bg-elevated);
 	}
 }
+
+// Якорное окно делит backdrop и стек с Modal, но сохраняет floating-геометрию.
+.blocking {
+	z-index: var(--z-modal);
+	max-width: calc(var(--visual-viewport-width, 100dvw) - var(--space-lg));
+	max-height: calc(var(--visual-viewport-height, 100dvh) - var(--space-lg));
+}

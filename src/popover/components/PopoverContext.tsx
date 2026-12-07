@@ -5,6 +5,8 @@ import { createMissingContextError } from "@ryuzaki13/react-foundation-lib/error
 
 interface PopoverContextValue {
 	open: boolean;
+	modal: boolean;
+	context: ReturnType<typeof useFloating>["context"];
 	setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 	refs: ReturnType<typeof useFloating>["refs"];
 	floatingStyles: React.CSSProperties;

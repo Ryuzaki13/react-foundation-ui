@@ -1,6 +1,16 @@
 import React, { useCallback, useId, useRef, useState } from "react";
 
-import { arrow, autoUpdate, flip, offset, shift, size as floatingSize, useFloating, type Placement } from "@floating-ui/react";
+import {
+	arrow,
+	autoUpdate,
+	flip,
+	size as floatingSize,
+	offset,
+	shift,
+	useFloating,
+	type Placement,
+	type Strategy
+} from "@floating-ui/react";
 
 import { applyPopoverAvailableSize } from "../lib/applyPopoverAvailableSize";
 
@@ -14,17 +24,29 @@ const POPOVER_ANCHOR_GAP_PX = 8;
 export interface PopoverProps {
 	children: React.ReactNode;
 	placement?: Placement;
+	/** Закрепление окна относительно документа или видимой области. */
+	strategy?: Strategy;
+	/** Блокирует фон, сохраняя якорное положение панели. */
+	modal?: boolean;
 	open?: boolean;
 	defaultOpen?: boolean;
 	onOpenChange?: (open: boolean) => void;
 }
 
 /**
- * Якорный немодальный Popover.
- * Используется в связке с Popover.Trigger и Popover.Content; для блокирующих
- * сценариев с недоступным фоном следует использовать Dialog или Modal.
+ * Якорный Popover с необязательной блокировкой фона.
+ * По умолчанию остаётся немодальным; modal использует общий стек окон,
+ * не меняя состав и расположение содержимого на стандартную модалку.
  */
-export function Popover({ children, open: controlledOpen, defaultOpen, onOpenChange, placement = "bottom" }: PopoverProps) {
+export function Popover({
+	children,
+	open: controlledOpen,
+	defaultOpen,
+	onOpenChange,
+	placement = "bottom",
+	strategy = "absolute",
+	modal = false
+}: PopoverProps) {
 	const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
 	const contentId = useId();
 
@@ -45,15 +67,17 @@ export function Popover({ children, open: controlledOpen, defaultOpen, onOpenCha
 		refs,
 		floatingStyles,
 		middlewareData,
+		context,
 		placement: actualPlacement
 	} = useFloating({
 		open,
 		onOpenChange: setOpen,
 		placement,
+		strategy,
 		middleware: [
 			offset(POPOVER_ANCHOR_GAP_PX),
 			flip({ padding: POPOVER_VIEWPORT_PADDING }),
-			shift({ padding: POPOVER_VIEWPORT_PADDING }),
+			shift({ padding: POPOVER_VIEWPORT_PADDING, crossAxis: modal }),
 			floatingSize({
 				padding: POPOVER_VIEWPORT_PADDING,
 				apply({ availableWidth, availableHeight, elements }) {
@@ -68,7 +92,18 @@ export function Popover({ children, open: controlledOpen, defaultOpen, onOpenCha
 
 	return (
 		<PopoverContext.Provider
-			value={{ open, setOpen, refs, floatingStyles, placement: actualPlacement, middlewareData, arrowRef, contentId }}>
+			value={{
+				open,
+				setOpen,
+				refs,
+				floatingStyles,
+				placement: actualPlacement,
+				middlewareData,
+				arrowRef,
+				contentId,
+				modal,
+				context
+			}}>
 			{children}
 		</PopoverContext.Provider>
 	);
