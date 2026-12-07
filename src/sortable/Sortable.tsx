@@ -2,6 +2,7 @@ import {
 	createContext,
 	createElement,
 	useContext,
+	useId,
 	useMemo,
 	type ComponentPropsWithoutRef,
 	type CSSProperties,
@@ -87,6 +88,7 @@ function toHandleChildren(children: SortableHandleProps["children"], state: Pick
 export function SortableRoot(props: SortableRootProps) {
 	const {
 		children,
+		id,
 		collisionDetection = closestCenter,
 		sensors,
 		onDragCancel,
@@ -98,6 +100,10 @@ export function SortableRoot(props: SortableRootProps) {
 		accessibility,
 		...restProps
 	} = props;
+
+	// Счётчик dnd-kit общий для SSR-запросов; React ID сохраняет связь ручек
+	// с инструкцией перетаскивания при гидратации и разделяет соседние контексты.
+	const generatedId = useId();
 	const defaultSensors = useDndSortableSensors();
 	const defaultAccessibilityContainer = typeof document === "undefined" ? undefined : document.body;
 	const resolvedAccessibility = useMemo<DndContextProps["accessibility"]>(
@@ -111,6 +117,7 @@ export function SortableRoot(props: SortableRootProps) {
 	return (
 		<DndContext
 			{...restProps}
+			id={id ?? generatedId}
 			accessibility={resolvedAccessibility}
 			sensors={sensors ?? defaultSensors}
 			collisionDetection={collisionDetection}
