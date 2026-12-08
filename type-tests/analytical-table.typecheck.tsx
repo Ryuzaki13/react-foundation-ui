@@ -1,5 +1,11 @@
 import { type AnalyticalSnapshot } from "@ryuzaki13/react-foundation-lib/analytical-table";
-import { AnalyticalTable, type AnalyticalTableColumn, type AnalyticalTableProps, type AnalyticalTableState } from "../src/analytical-table";
+import {
+	AnalyticalTable,
+	type AnalyticalTableColumn,
+	type AnalyticalTableExportRequest,
+	type AnalyticalTableProps,
+	type AnalyticalTableState
+} from "../src/analytical-table";
 
 type Original = Readonly<{ code: string; label: string }>;
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
@@ -35,6 +41,18 @@ const props = {
 	onExport: (projection) => {
 		const exported: unknown = projection.rows[0]?.values[0];
 		void exported;
+	},
+	onExportRequest: (request) => {
+		const signal: AbortSignal = request.signal;
+		const captured: AnalyticalTableExportRequest<Original> = request;
+		void signal;
+		void captured;
+		// @ts-expect-error Свежие строки загружает host; экранный snapshot не входит в запрос.
+		void request.rows;
+		// @ts-expect-error Раскрытие дерева не ограничивает свежую выгрузку.
+		void request.state.expandedRowIds;
+		// @ts-expect-error Состав экспортируемых колонок фиксируется на момент команды.
+		request.columns.push({ id: "extra" });
 	}
 } satisfies AnalyticalTableProps<Original>;
 const inferred = <AnalyticalTable {...props} />;

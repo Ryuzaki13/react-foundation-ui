@@ -40,7 +40,9 @@ export function AnalyticalTable<T = unknown>(options: AnalyticalTableProps<T>) {
 	const focus = useAnalyticalFocus(instanceId, runtime, viewport, layout);
 	return (
 		<FlexContainer column gap="xs" className={cn(styles.viewport, options.className)} style={options.style}>
-			{options.showToolbar !== false ? <AnalyticalTableToolbar runtime={runtime} options={options} /> : null}
+			{options.showToolbar !== false ? (
+				<AnalyticalTableToolbar key={options.exportScopeKey} runtime={runtime} options={options} />
+			) : null}
 			{options.error ? (
 				<Notice isError role="alert">
 					{options.error}

@@ -14,6 +14,7 @@ import {
 } from "@ryuzaki13/react-foundation-lib/table";
 
 import { type AnalyticalTableColumn, type AnalyticalTableColumnGroup } from "./columns";
+import { type AnalyticalTableExportRequest } from "./export";
 import { type AnalyticalTableState } from "./state";
 
 export type AnalyticalTableProps<T = unknown> = Readonly<{
@@ -42,6 +43,11 @@ export type AnalyticalTableProps<T = unknown> = Readonly<{
 	getRowCanSelect?: (row: AnalyticalModelRow<T>) => boolean;
 	renderTreeLabel?: (row: AnalyticalModelRow<T>) => ReactNode;
 	getRowLabel?: (row: AnalyticalModelRow<T>) => string;
+	/** Host загружает свежие данные по зафиксированным настройкам и учитывает signal перед сохранением файла. */
+	onExportRequest?: (request: AnalyticalTableExportRequest<T>) => void | Promise<void>;
+	/** Смена предметной области отменяет команду и сбрасывает её состояние. */
+	exportScopeKey?: string;
+	/** Display-проекция текущей модели; не содержит raw-значений и типов для Excel. */
 	onExport?: (projection: AnalyticalExportProjection) => void | Promise<void>;
 	isFetching?: boolean;
 	error?: ReactNode;

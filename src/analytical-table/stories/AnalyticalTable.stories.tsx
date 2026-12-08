@@ -18,7 +18,7 @@ const meta = {
 		rowSelectionMode: "multi",
 		cellSelectionMode: "multi",
 		cellSelectionActivationMode: "primary-modifier",
-		onExport: fn(),
+		onExportRequest: fn(),
 		onRefresh: fn(),
 		getRowLabel: (row) => String(row.values.name ?? "группу")
 	}
@@ -27,6 +27,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Hierarchy: Story = { args: { defaultState: { expandedRowIds: ["record-0"] } } };
+/** Опубликованный display-callback остаётся отдельным сценарием без свежей загрузки и Excel-типов. */
+export const DisplayProjection: Story = { args: { onExportRequest: undefined, onExport: fn() } };
 export const Grouped: Story = {
 	args: { defaultState: { grouping: [analyticalStoryColumns[0].grouping!], expandedRowIds: "all", pinnedColumnIds: ["name"] } }
 };

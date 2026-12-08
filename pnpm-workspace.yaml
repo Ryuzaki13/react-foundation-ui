@@ -4,4 +4,4 @@ allowBuilds:
     esbuild: true
     unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@ryuzaki13/react-foundation-lib@2.38.0'
+  - '@ryuzaki13/react-foundation-lib@2.41.0'

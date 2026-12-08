@@ -59,7 +59,40 @@ const dataFields: readonly AnalyticalColumn[] = [{ id: "amount" }, { id: "taxRat
 - Стрелки, Home и End перемещают фокус между ячейками. Переход за пределы текущего окна прокручивает Virtualizer и переносит фокус после появления DOM-ячейки. Enter/Space выбирает ячейку или строку согласно режимам, в tree-ячейке раскрывает ветку.
 - Контекстное меню тела копирует форматированные значения, фильтрует по значению и управляет деревом. Один delegated menu и один ленивый overflow-popover обслуживают весь viewport.
 
-`format` получает обычную строку, `formatTotal` получает только значение итога; `render` даёт React-содержимое исходных data rows, `renderGroup` — synthetic групп, `renderTotal` — итогов. Пустые dimension-ячейки групп свободны для подписи дерева; явный `renderGroup` ограничивает это пространство. Pipeline `formatting` сохраняет value/state/icon и правила по типу строки. `onExport` получает полный результат, включая строки вне viewport; host выбирает формат файла через foundation-lib/excel или другой транспорт. Тот же display formatter используется при копировании и экспорте; React renderer не преобразуется в текст автоматически.
+`format` получает обычную строку, `formatTotal` получает только значение итога; `render` даёт React-содержимое исходных data rows, `renderGroup` — synthetic групп, `renderTotal` — итогов. Пустые dimension-ячейки групп свободны для подписи дерева; явный `renderGroup` ограничивает это пространство. Pipeline `formatting` сохраняет value/state/icon и правила по типу строки. React renderer не преобразуется в текст автоматически.
+
+## Выгрузка свежих данных
+
+`onExportRequest(request)` — команда для сценария «нажать → загрузить свежие данные → подготовить файл». Таблица фиксирует конфигурацию на момент клика, но не передаёт строки экранного `snapshot`, не исполняет форматтеры и не загружает данные. Callback имеет приоритет над `onExport`, если переданы оба.
+
+Публичный `AnalyticalTableExportRequest<T>` содержит:
+
+- `definition`: все `columns`, служебные `dataFields` и правила итогов для расчёта свежего снимка;
+- `state`: фильтры, сортировку и группировки без раскрытия дерева и настроек геометрии;
+- `columns`: сначала поля `displayColumnIds ?? keyColumnIds` каждого уровня группировки, затем видимые колонки в текущем порядке, без повторов;
+- `signal`: отмену операции при размонтировании или смене `exportScopeKey`;
+- `grandTotalsLabel`: подпись итога, только если prop является строкой.
+
+Поля подписи группировки ищутся в `columns` и `dataFields`, даже если они скрыты в таблице. Для каждого такого поля нужен descriptor: иначе команда показывает ошибку. Технические ключи не добавляются вместо явно заданной подписи. Функции расчёта сохраняются, конфигурационные объекты и массивы копируются; значения фильтров должны поддерживать `structuredClone`. Это локальный контракт с функциями и `AbortSignal`, его нельзя целиком отправлять в RPC.
+
+Host фиксирует дату, подразделения и другие параметры своего источника внутри callback до первого `await`. `exportScopeKey` должен меняться вместе с предметной областью. Смена только ссылки callback не отменяет операцию. Настройки колонок и внутренних фильтров, изменённые после клика, относятся уже к следующей выгрузке.
+
+```tsx
+import { type AnalyticalTableExportRequest } from "@ryuzaki13/react-foundation-ui/analytical-table";
+
+async function requestExport(request: AnalyticalTableExportRequest<RecordDto>) {
+	const source = { date, organizationalUnitIds: [...organizationalUnitIds] };
+	const freshSnapshot = await loadExportSnapshot(source, request.signal);
+	request.signal.throwIfAborted();
+	await saveExportFile({ snapshot: freshSnapshot, request });
+}
+
+<AnalyticalTable {...tableProps} exportScopeKey={sourceScopeKey} onExportRequest={requestExport} />;
+```
+
+`RecordDto`, `loadExportSnapshot`, `saveExportFile` и ключ области принадлежат приложению. UI не подключает Excel writer и не определяет способ загрузки. Host передаёт `signal` загрузчику и проверяет отмену перед сохранением файла: таблица не может остановить сторонний callback, игнорирующий сигнал. Повторная команда блокируется до завершения; ошибка отображается рядом с toolbar, после неё доступен повтор. Смена области сбрасывает состояние команды и открытые меню toolbar.
+
+`onExport(projection)` сохраняет отдельный опубликованный **display-контракт**: значения текущей модели уже отформатированы в строки, включены свёрнутые потомки, группы и разрешённый общий итог, экспортируются только видимые колонки. Выделение строк не ограничивает эту проекцию. Она не содержит raw-значений, Excel-типов и отдельных подписей дерева/итога; использовать её для типизированного Excel нельзя. Этот callback не запускает свежую загрузку.
 
 ## SSR и обновление
 

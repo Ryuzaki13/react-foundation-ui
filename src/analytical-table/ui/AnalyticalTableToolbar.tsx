@@ -4,7 +4,7 @@ import { Button } from "../../button";
 import { CheckBox } from "../../check-box";
 import { DropdownMenu } from "../../context-menu";
 import { FlexContainer } from "../../flex";
-import { Notice } from "../../misc";
+import { Alert } from "../../misc";
 import { UI_APPEARANCE_GHOST, UI_APPEARANCE_OUTLINE } from "../../uiSchemeConstants";
 import { useAnalyticalExport } from "../model/useAnalyticalExport";
 import { type AnalyticalTableProps, type AnalyticalTableRuntime } from "../types/analyticalTable";
@@ -68,14 +68,15 @@ export function AnalyticalTableToolbar<T>({ runtime, options }: AnalyticalTableT
 						{options.isFetching ? "Обновление…" : "Обновить"}
 					</Button>
 				) : null}
-				{options.onExport ? (
+				{options.onExportRequest || options.onExport ? (
 					<Button
 						appearance={UI_APPEARANCE_OUTLINE}
 						icon={<ArrowDownToLineIcon />}
 						data-action="export-analytical-table"
 						disabled={exporter.isExporting}
+						aria-busy={exporter.isExporting || undefined}
 						onClick={() => void exporter.exportData()}>
-						{exporter.isExporting ? "Выгрузка…" : "Выгрузить"}
+						Выгрузить
 					</Button>
 				) : null}
 				{runtime.state.grouping?.map((group) => (
@@ -101,11 +102,7 @@ export function AnalyticalTableToolbar<T>({ runtime, options }: AnalyticalTableT
 						}>{`${runtime.columns.find((column) => column.id === filter.id)?.label ?? filter.id}: ${String(filter.value ?? "")} ×`}</Button>
 				))}
 			</FlexContainer>
-			{exporter.error ? (
-				<Notice isError role="alert">
-					{exporter.error}
-				</Notice>
-			) : null}
+			{exporter.error ? <Alert>{exporter.error}</Alert> : null}
 		</FlexContainer>
 	);
 }

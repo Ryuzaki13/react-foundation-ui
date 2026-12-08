@@ -1,20 +1,41 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { projectAnalyticalTableExport } from "@ryuzaki13/react-foundation-lib/analytical-table";
 
+import { captureAnalyticalExportRequest } from "../lib/captureAnalyticalExportRequest";
 import { formatAnalyticalCell } from "../lib/formatAnalyticalCell";
 import { formatAnalyticalTotal } from "../lib/formatAnalyticalTotal";
 import { type AnalyticalTableProps, type AnalyticalTableRuntime } from "../types/analyticalTable";
 
-/** Экспорт получает полный результат, включая строки за пределами viewport. Формат файла выбирает host. */
+/** Команда принадлежит одной области toolbar: её размонтирование отзывает запрос, но не пересчитывает данные. */
 export function useAnalyticalExport<T>(props: AnalyticalTableProps<T>, runtime: AnalyticalTableRuntime<T>) {
 	const [isExporting, setIsExporting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+	const active = useRef<AbortController | null>(null);
+
+	useEffect(() => {
+		return () => {
+			const previous = active.current;
+			active.current = null;
+			previous?.abort();
+		};
+	}, []);
+
 	const exportData = async () => {
-		if (!props.onExport || isExporting) return;
+		if ((!props.onExportRequest && !props.onExport) || active.current) return;
+
+		const controller = new AbortController();
+		active.current = controller;
 		setIsExporting(true);
 		setError(null);
+
 		try {
+			if (props.onExportRequest) {
+				await props.onExportRequest(captureAnalyticalExportRequest(props, runtime, controller.signal));
+				return;
+			}
+
+			// Существующий callback сохраняет опубликованный display-контракт.
 			const projection = projectAnalyticalTableExport<T>({
 				model: runtime.model,
 				columns: runtime.visibleColumns.map((column) => ({
@@ -30,12 +51,18 @@ export function useAnalyticalExport<T>(props: AnalyticalTableProps<T>, runtime: 
 				includeGroups: true,
 				includeGrandTotals: props.showGrandTotals ?? true
 			});
-			await props.onExport(projection);
+			await props.onExport?.(projection);
 		} catch (cause) {
-			setError(cause instanceof Error ? cause.message : "Не удалось выгрузить таблицу.");
+			if (active.current === controller && !controller.signal.aborted) {
+				setError(cause instanceof Error ? cause.message : "Не удалось выгрузить таблицу.");
+			}
 		} finally {
-			setIsExporting(false);
+			if (active.current === controller) {
+				active.current = null;
+				setIsExporting(false);
+			}
 		}
 	};
+
 	return { exportData, isExporting, error };
 }

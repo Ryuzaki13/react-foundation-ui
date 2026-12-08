@@ -5,7 +5,7 @@ import { type AnalyticalTableColumn } from "../types/analyticalTable";
 
 import { ANALYTICAL_COLUMN_KIND_DIMENSION, ANALYTICAL_FORMAT_ROW_KIND_TOTALS, ANALYTICAL_ROW_KIND_GROUP } from "./analyticalTableConstants";
 
-/** UI, clipboard и экспорт используют один display-контракт. */
+/** UI, clipboard и прежний onExport используют display-контракт; запрос свежей файловой выгрузки его не исполняет. */
 export function resolveAnalyticalCellDisplay<T>(
 	column: AnalyticalTableColumn<T>,
 	row: AnalyticalModelRow<T>,
