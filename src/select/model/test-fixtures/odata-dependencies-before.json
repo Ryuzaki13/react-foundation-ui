@@ -1,0 +1,109 @@
+{
+	"stage": "before",
+	"createdAt": "2026-12-10T18:46:09.007Z",
+	"sourceSha256": "7e0960025300ba047802c22baa456cb38b39644c708dbeddabda9d357ef35177",
+	"node": "v22.23.2",
+	"platform": "win32/x64",
+	"cpu": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+	"mode": "React development, Vitest/jsdom, четыре настоящих исходных hook, maxVisibleItems=20000",
+	"rows": 20000,
+	"fields": 8,
+	"uniqueValues": [20, 200, 7000, 20000],
+	"warmupIterations": 40,
+	"measuredIterations": 400,
+	"networkCalls": 0,
+	"measurements": [
+		{
+			"scenario": "АГ0: первый выбор",
+			"medianMs": 10.837300000000141,
+			"p95Ms": 12.850999999999658,
+			"optionCounts": {
+				"ZPRODH01": {
+					"count": 19,
+					"isLoading": false
+				},
+				"ZPRODH11": {
+					"count": 10,
+					"isLoading": false
+				},
+				"ZPRODH21": {
+					"count": 350,
+					"isLoading": false
+				},
+				"ZPRODH31": {
+					"count": 1000,
+					"isLoading": false
+				}
+			}
+		},
+		{
+			"scenario": "АГ0 -> АГ0+АГ1",
+			"medianMs": 12.61620000000039,
+			"p95Ms": 16.01590000000033,
+			"optionCounts": {
+				"ZPRODH01": {
+					"count": 0,
+					"isLoading": false
+				},
+				"ZPRODH11": {
+					"count": 9,
+					"isLoading": false
+				},
+				"ZPRODH21": {
+					"count": 350,
+					"isLoading": false
+				},
+				"ZPRODH31": {
+					"count": 1000,
+					"isLoading": false
+				}
+			}
+		},
+		{
+			"scenario": "АГ1: первый выбор",
+			"medianMs": 10.930899999999383,
+			"p95Ms": 12.35189999999784,
+			"optionCounts": {
+				"ZPRODH01": {
+					"count": 1,
+					"isLoading": false
+				},
+				"ZPRODH11": {
+					"count": 199,
+					"isLoading": false
+				},
+				"ZPRODH21": {
+					"count": 35,
+					"isLoading": false
+				},
+				"ZPRODH31": {
+					"count": 100,
+					"isLoading": false
+				}
+			}
+		},
+		{
+			"scenario": "АГ1 -> АГ1+АГ2",
+			"medianMs": 12.069600000002538,
+			"p95Ms": 13.60859999999957,
+			"optionCounts": {
+				"ZPRODH01": {
+					"count": 1,
+					"isLoading": false
+				},
+				"ZPRODH11": {
+					"count": 0,
+					"isLoading": false
+				},
+				"ZPRODH21": {
+					"count": 34,
+					"isLoading": false
+				},
+				"ZPRODH31": {
+					"count": 100,
+					"isLoading": false
+				}
+			}
+		}
+	]
+}
