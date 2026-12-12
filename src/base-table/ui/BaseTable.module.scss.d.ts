@@ -12,7 +12,6 @@ declare const styles: {
   readonly bodyRowInteractive: "bodyRowInteractive";
   readonly reachEndSentinel: "reachEndSentinel";
   readonly headerCellDraggable: "headerCellDraggable";
-  readonly headerDragHandle: "headerDragHandle";
   readonly headerCellDragging: "headerCellDragging";
   readonly bodyCell: "bodyCell";
   readonly bodyRowSelected: "bodyRowSelected";

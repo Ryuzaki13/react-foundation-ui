@@ -79,8 +79,7 @@
 	height: 1px;
 }
 
-.headerCellDraggable,
-.headerDragHandle {
+.headerCellDraggable {
 	cursor: grab;
 	touch-action: none;
 	user-select: none;
@@ -88,10 +87,6 @@
 	&:active {
 		cursor: grabbing;
 	}
-}
-
-.headerDragHandle {
-	flex-shrink: 0;
 }
 
 .headerCellDragging {
