@@ -1,6 +1,10 @@
 import {
 	type DateRangeReferenceContext,
 	type NullableDateRange,
+	addCalendarYears,
+	getEndOfDay,
+	getStartOfYear,
+	normalizeDateRangeReferenceDate,
 	resolveMonthAgoRange,
 	resolveMonthStartToTodayRange,
 	resolveMonthStartToYesterdayRange,
@@ -14,6 +18,7 @@ const DATE_RANGE_PRESET_MONTH_START_TO_TODAY = "monthStartToToday";
 const DATE_RANGE_PRESET_TODAY = "today";
 const DATE_RANGE_PRESET_YESTERDAY = "yesterday";
 const DATE_RANGE_PRESET_MONTH_AGO = "monthAgo";
+const DATE_RANGE_PRESET_LAST_YEAR_START_TO_TODAY = "lastYearStartToToday";
 
 /**
  * Идентификаторы встроенных пресетов диапазона дат.
@@ -23,7 +28,8 @@ export type DateRangePresetId =
 	| typeof DATE_RANGE_PRESET_MONTH_START_TO_TODAY
 	| typeof DATE_RANGE_PRESET_TODAY
 	| typeof DATE_RANGE_PRESET_YESTERDAY
-	| typeof DATE_RANGE_PRESET_MONTH_AGO;
+	| typeof DATE_RANGE_PRESET_MONTH_AGO
+	| typeof DATE_RANGE_PRESET_LAST_YEAR_START_TO_TODAY;
 
 /**
  * Описание одного пресета диапазона дат.
@@ -43,6 +49,16 @@ export interface DateRangePresetChangePayload {
 	id: DateRangePresetOption["id"];
 	label: string;
 	range: NullableDateRange;
+}
+
+/**
+ * Возвращает диапазон «с начала прошлого года по текущий день».
+ */
+function resolveLastYearStartToTodayRange({ referenceDate }: DateRangeReferenceContext): NullableDateRange {
+	const todayStart = normalizeDateRangeReferenceDate(referenceDate);
+	const lastYearStart = getStartOfYear(addCalendarYears(todayStart, -1));
+
+	return [lastYearStart, getEndOfDay(todayStart)];
 }
 
 /**
@@ -73,6 +89,11 @@ export const DATE_RANGE_PRESET_OPTIONS: readonly BuiltInDateRangePresetOption[] 
 		id: DATE_RANGE_PRESET_MONTH_AGO,
 		label: "Месяц назад",
 		resolveRange: resolveMonthAgoRange
+	},
+	{
+		id: DATE_RANGE_PRESET_LAST_YEAR_START_TO_TODAY,
+		label: "С начала прошлого года по сегодня",
+		resolveRange: resolveLastYearStartToTodayRange
 	}
 ]);
 
